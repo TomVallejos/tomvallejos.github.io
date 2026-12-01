@@ -80,6 +80,20 @@
   .num{font-family:var(--mono);color:var(--acc);font-size:.85rem}
   h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;letter-spacing:-.01em;margin:6px 0 10px}
   .sub{color:var(--mut);max-width:600px;margin-bottom:44px}
+  /* botón «Ver todos» y pantalla con todos los trabajos */
+  .mas{display:flex;justify-content:center;margin-top:30px}
+  .mas:empty{display:none}
+  .mas .btn{display:inline-flex;align-items:center;gap:10px}
+  .mas .btn::after{content:"→";color:var(--acc);transition:transform .2s}
+  .mas .btn:hover::after{transform:translateX(4px)}
+  .todo{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;display:none}
+  .todo.on{display:block}
+  .todo .tbar{position:sticky;top:0;z-index:3;background:rgba(18,18,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .todo .tbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .todo .volver{font-weight:700;font-size:.9rem;color:var(--txt);display:inline-flex;gap:8px;align-items:center}
+  .todo .volver span{color:var(--acc)}
+  .todo .tcuerpo{padding-top:46px;padding-bottom:90px}
+  .todo .reels.hist .story{flex:none;width:auto}
 
   .player{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b0b0b;border:1px solid var(--line)}
   .player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
@@ -350,6 +364,7 @@
       <button data-f="Producción">Producción</button>
     </div>
     <div class="grid" id="grid"></div>
+    <div class="mas" id="masProy"></div>
   </div>
 </section>
 
@@ -383,10 +398,10 @@
       <button data-k="k-hist">Historias</button>
       <button data-k="k-fotos">Fotos</button>
     </div>
-    <div class="kpane on" id="k-reels"><div class="reels" id="reels"></div><p class="note">Tocá un reel para reproducirlo.</p></div>
-    <div class="kpane" id="k-posts"><div class="posts" id="posts"></div><p class="note">Una selección de posteos publicados. Tocá uno para ver el carrusel completo.</p></div>
-    <div class="kpane" id="k-fotos"><div class="kfotos" id="kfotos"></div><p class="note">Fotografía de producto. Tocá una foto para verla grande.</p></div>
-    <div class="kpane" id="k-hist"><div class="stories" id="stories"></div><p class="note">Una selección de historias diseñadas. Deslizá para ver más.</p></div>
+    <div class="kpane on" id="k-reels"><div class="reels" id="reels"></div><p class="note">Tocá un reel para reproducirlo.</p><div class="mas" id="mas-reels"></div></div>
+    <div class="kpane" id="k-posts"><div class="posts" id="posts"></div><p class="note">Una selección de posteos publicados. Tocá uno para ver el carrusel completo.</p><div class="mas" id="mas-posts"></div></div>
+    <div class="kpane" id="k-fotos"><div class="kfotos" id="kfotos"></div><p class="note">Fotografía de producto. Tocá una foto para verla grande.</p><div class="mas" id="mas-fotos"></div></div>
+    <div class="kpane" id="k-hist"><div class="stories" id="stories"></div><p class="note">Una selección de historias diseñadas. Tocá una para verla grande.</p><div class="mas" id="mas-historias"></div></div>
 
   </div>
 </section>
@@ -405,6 +420,7 @@
       <button data-f="Eventos">Eventos</button>
     </div>
     <div class="gal" id="gal"></div>
+    <div class="mas" id="masGal"></div>
   </div>
 </section>
 
@@ -561,6 +577,17 @@
 
 <footer><div class="wrap"><span>© 2026 · Tomás Vallejos</span><span>Guion · Dirección · Fotografía · Sonido · Montaje · Contenido</span></div></footer>
 
+<div class="todo" id="todo" aria-hidden="true">
+  <div class="tbar"><div class="wrap"><a class="volver" href="#" id="tVolver"><span>&larr;</span> Volver</a><div style="font-weight:800">Tomás Vallejos<span style="color:var(--acc)">.</span></div></div></div>
+  <div class="wrap tcuerpo">
+    <div class="num" id="tNum"></div>
+    <h2 id="tTit"></h2>
+    <p class="sub" id="tSub"></p>
+    <div class="filters" id="tFil"></div>
+    <div id="tCont"></div>
+  </div>
+</div>
+
 <div class="modal" id="modal">
   <button class="close" id="close" aria-label="Cerrar">×</button>
   <div class="box">
@@ -679,15 +706,22 @@ document.getElementById("dest").innerHTML=destI.map(i=>{const p=PROYECTOS[i];ret
     <div class="tx"><div class="lbl">${p.tipo} · ${p.anio}</div><h3>${p.tit}</h3><p>${p.desc}</p><div class="tags">${tags(p.roles)}</div></div>
   </article>`}).join("");
 const grid=document.getElementById("grid");
-function render(f){
-  grid.innerHTML=PROYECTOS.map((p,i)=>(f==="todos"&&destI.includes(i))?"":(f==="todos"||p.roles.includes(f)||p.roles.includes("Asistente de "+f.toLowerCase()))?`
+const VER={proy:3,proyFiltro:6,kurimi:5,fotos:6};   // cuántos trabajos se ven en cada sección antes del «Ver todos»
+const esDe=(p,f)=>f==="todos"||p.roles.includes(f)||p.roles.includes("Asistente de "+f.toLowerCase());
+const projCard=(p,i)=>`
     <article class="proj" data-i="${i}">
       <div class="thumb">${p.img?`<img src="${thumb(p)}" alt="${p.tit}" loading="lazy">`:`<div class="ph"><div class="play"></div><small>AUDIO</small></div>`}<span class="dur">${p.dur}</span></div>
       <div class="info">
         <div class="top"><span>${p.tipo}</span><span>${p.anio}</span></div>
         <h3>${p.tit}</h3><p>${p.desc}</p><div class="tags">${tags(p.roles)}</div>
       </div>
-    </article>`:"").join("");
+    </article>`;
+const masBtn=(id,hay,txt,ruta)=>{document.getElementById(id).innerHTML=hay?`<a class="btn" href="#ver/${ruta}">${txt}</a>`:""};
+function render(f){
+  const l=PROYECTOS.map((p,i)=>[p,i]).filter(([p,i])=>esDe(p,f)&&!(f==="todos"&&destI.includes(i)));
+  const n=f==="todos"?VER.proy:VER.proyFiltro;
+  grid.innerHTML=l.slice(0,n).map(([p,i])=>projCard(p,i)).join("");
+  masBtn("masProy",l.length>n,f==="todos"?"Ver todos los proyectos":`Ver todos los proyectos de ${f}`,"proyectos/"+f);
 }
 render("todos");
 document.getElementById("filters").addEventListener("click",e=>{
@@ -727,15 +761,16 @@ document.getElementById("lbNext").onclick=()=>lbMove(1);
 document.getElementById("lbClose").onclick=()=>lb.classList.remove("on");
 lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("on")});
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){cerrar();lb.classList.remove("on")}
+  if(e.key==="Escape"){if(!modal.classList.contains("on")&&!lb.classList.contains("on")&&todo.classList.contains("on"))document.getElementById("tVolver").click();cerrar();lb.classList.remove("on")}
   if(lb.classList.contains("on")){if(e.key==="ArrowLeft")lbMove(-1);if(e.key==="ArrowRight")lbMove(1)}
 });
 
 /* Kurimi */
 document.getElementById("nFotos").textContent=MEDIA.fotos.length;
 const reels=document.getElementById("reels");
-reels.innerHTML=MEDIA.reels.map((r,i)=>`<div class="reel" data-i="${i}"><img src="${r.poster}" alt="${r.tit}" loading="lazy"><div class="pbtn"></div><div class="cap">${r.tit}<small>${Math.floor(r.dur/60)}:${String(r.dur%60).padStart(2,"0")}</small></div></div>`).join("");
-reels.addEventListener("click",e=>{
+const reelCard=(r,i)=>`<div class="reel" data-i="${i}"><img src="${r.poster}" alt="${r.tit}" loading="lazy"><div class="pbtn"></div><div class="cap">${r.tit}<small>${Math.floor(r.dur/60)}:${String(r.dur%60).padStart(2,"0")}</small></div></div>`;
+reels.innerHTML=MEDIA.reels.slice(0,VER.kurimi).map(reelCard).join("");
+function clickReel(e){
   const c=e.target.closest(".reel");if(!c)return;
   c.querySelectorAll(".pv").forEach(x=>x.remove());
   const v=c.querySelector("video:not(.pv)");
@@ -744,22 +779,32 @@ reels.addEventListener("click",e=>{
   const r=MEDIA.reels[c.dataset.i];
   const vid=document.createElement("video");Object.assign(vid,{src:r.src,poster:r.poster,controls:true,playsInline:true,autoplay:true});
   vid.style.cssText="position:absolute;inset:0";c.appendChild(vid);c.classList.add("playing");
-});
-document.getElementById("posts").innerHTML=MEDIA.posts.map((p,i)=>`<div class="post" data-i="${i}"><img src="${p.slides[0]}" alt="${p.tit}" loading="lazy">${p.slides.length>1?`<span class="n">1/${p.slides.length}</span>`:""}</div>`).join("");
-document.getElementById("posts").addEventListener("click",e=>{
+}
+reels.addEventListener("click",clickReel);
+const postCard=(p,i)=>`<div class="post" data-i="${i}"><img src="${p.slides[0]}" alt="${p.tit}" loading="lazy">${p.slides.length>1?`<span class="n">1/${p.slides.length}</span>`:""}</div>`;
+document.getElementById("posts").innerHTML=MEDIA.posts.slice(0,VER.kurimi).map(postCard).join("");
+function clickPost(e){
   const c=e.target.closest(".post");if(!c)return;const p=MEDIA.posts[c.dataset.i];
   lbOpen(p.slides.map((s,j)=>({src:s,pie:`${p.tit} · ${j+1}/${p.slides.length}`})),0);
-});
-document.getElementById("stories").innerHTML=MEDIA.historias.map((s,i)=>`<div class="story" data-i="${i}"><img src="${s}" alt="Historia ${i+1}" loading="lazy"></div>`).join("");
-document.getElementById("stories").addEventListener("click",e=>{
+}
+document.getElementById("posts").addEventListener("click",clickPost);
+const storyCard=(s,i)=>`<div class="story" data-i="${i}"><img src="${s}" alt="Historia ${i+1}" loading="lazy"></div>`;
+document.getElementById("stories").innerHTML=MEDIA.historias.slice(0,VER.kurimi).map(storyCard).join("");
+function clickStory(e){
   const c=e.target.closest(".story");if(!c)return;
   lbOpen(MEDIA.historias.map(s=>({src:s})),+c.dataset.i);
-});
-document.getElementById("kfotos").innerHTML=MEDIA.fotos_kurimi.map((f,i)=>`<div class="kfoto" data-i="${i}"><img src="${f.min}" alt="${f.pie}" loading="lazy"><div class="cap">${f.pie}</div></div>`).join("");
-document.getElementById("kfotos").addEventListener("click",e=>{
+}
+document.getElementById("stories").addEventListener("click",clickStory);
+const kfotoCard=(f,i)=>`<div class="kfoto" data-i="${i}"><img src="${f.min}" alt="${f.pie}" loading="lazy"><div class="cap">${f.pie}</div></div>`;
+document.getElementById("kfotos").innerHTML=MEDIA.fotos_kurimi.slice(0,VER.kurimi).map(kfotoCard).join("");
+function clickKfoto(e){
   const c=e.target.closest(".kfoto");if(!c)return;
   lbOpen(MEDIA.fotos_kurimi.map(f=>({src:f.src,pie:f.pie})),+c.dataset.i);
-});
+}
+document.getElementById("kfotos").addEventListener("click",clickKfoto);
+const KUR={reels:["Reels","Ver todos los reels",()=>MEDIA.reels],posts:["Posteos","Ver todos los posteos",()=>MEDIA.posts],
+           historias:["Historias","Ver todas las historias",()=>MEDIA.historias],fotos:["Fotos","Ver todas las fotos de producto",()=>MEDIA.fotos_kurimi]};
+for(const k in KUR)masBtn("mas-"+k,KUR[k][2]().length>VER.kurimi,KUR[k][1],"kurimi/"+k);
 document.getElementById("ktabs").addEventListener("click",e=>{
   if(e.target.tagName!=="BUTTON")return;
   document.querySelectorAll("#ktabs button").forEach(b=>b.classList.toggle("on",b===e.target));
@@ -769,9 +814,12 @@ document.getElementById("ktabs").addEventListener("click",e=>{
 
 /* galería */
 const gal=document.getElementById("gal");let galList=[];
+const fotoCard=(x,i)=>`<div class="ph-item" data-i="${i}"><img src="${x.min}" alt="${x.pie}" width="${x.w}" height="${x.h}" style="height:auto" loading="lazy"><div class="cap">${x.pie}</div></div>`;
 function renderGal(f){
   galList=MEDIA.fotos.filter(x=>f==="todos"||x.cat===f);
-  gal.innerHTML=galList.map((x,i)=>`<div class="ph-item" data-i="${i}"><img src="${x.min}" alt="${x.pie}" width="${x.w}" height="${x.h}" style="height:auto" loading="lazy"><div class="cap">${x.pie}</div></div>`).join("");
+  gal.innerHTML=galList.slice(0,VER.fotos).map(fotoCard).join("");
+  const nom=document.querySelector(`#gfilters button[data-f="${f}"]`).textContent.toLowerCase();
+  masBtn("masGal",galList.length>VER.fotos,f==="todos"?"Ver todas las fotos":`Ver todas las fotos de ${nom}`,"fotografia/"+f);
 }
 renderGal("todos");
 document.getElementById("gfilters").addEventListener("click",e=>{
@@ -780,6 +828,56 @@ document.getElementById("gfilters").addEventListener("click",e=>{
   renderGal(e.target.dataset.f);
 });
 gal.addEventListener("click",e=>{const c=e.target.closest(".ph-item");if(!c)return;lbOpen(galList.map(x=>({src:x.src,pie:x.pie})),+c.dataset.i)});
+
+/* pantalla con todos los trabajos de un área (#ver/area/filtro) */
+const todo=document.getElementById("todo"),tCont=document.getElementById("tCont"),tFil=document.getElementById("tFil");
+let scrollAntes=0,abiertaDesdeLaPagina=false;
+const botones=(sel,area,act)=>[...document.querySelectorAll(sel+" button")].map(b=>{
+  const k=b.dataset.f||({"k-reels":"reels","k-posts":"posts","k-hist":"historias","k-fotos":"fotos"})[b.dataset.k];
+  return `<button data-r="${area}/${k}" class="${k===act?"on":""}">${b.textContent}</button>`}).join("");
+function verTodo(area,f){
+  const num=t=>document.querySelector(`#${t} .num`).textContent;
+  const pon=(n,t,sub)=>{document.getElementById("tNum").textContent=n;document.getElementById("tTit").textContent=t;document.getElementById("tSub").textContent=sub};
+  if(area==="proyectos"){
+    const orden=[...destI,...PROYECTOS.map((p,i)=>i).filter(i=>!destI.includes(i))];
+    pon(num("proyectos"),f==="todos"?"Todos los proyectos":`Proyectos · ${f}`,"Tocá un proyecto para ver el video, los fotogramas y la ficha técnica.");
+    tFil.innerHTML=botones("#filters","proyectos",f);
+    tCont.className="grid";
+    tCont.innerHTML=orden.filter(i=>esDe(PROYECTOS[i],f)).map(i=>projCard(PROYECTOS[i],i)).join("");
+    tCont.onclick=e=>{const c=e.target.closest(".proj");if(c)abrir(+c.dataset.i)};
+  }else if(area==="kurimi"){
+    if(!KUR[f])f="reels";
+    pon(num("kurimi"),`Juegos Kurimi · ${KUR[f][0]}`,"Contenido para marcas: idea, guion, rodaje, edición, diseño y publicación.");
+    tFil.innerHTML=botones("#ktabs","kurimi",f);
+    const l=KUR[f][2]();
+    if(f==="reels"){tCont.className="reels";tCont.innerHTML=l.map(reelCard).join("");tCont.onclick=clickReel}
+    if(f==="posts"){tCont.className="posts";tCont.innerHTML=l.map(postCard).join("");tCont.onclick=clickPost}
+    if(f==="historias"){tCont.className="reels hist";tCont.innerHTML=l.map(storyCard).join("");tCont.onclick=clickStory}
+    if(f==="fotos"){tCont.className="kfotos";tCont.innerHTML=l.map(kfotoCard).join("");tCont.onclick=clickKfoto}
+  }else{
+    const l=MEDIA.fotos.filter(x=>f==="todos"||x.cat===f);
+    const b=document.querySelector(`#gfilters button[data-f="${f}"]`);
+    pon(num("fotografia"),f==="todos"||!b?"Fotografía":`Fotografía · ${b.textContent}`,"Tocá una foto para verla grande.");
+    tFil.innerHTML=botones("#gfilters","fotografia",f);
+    tCont.className="gal";tCont.innerHTML=l.map(fotoCard).join("");
+    tCont.onclick=e=>{const c=e.target.closest(".ph-item");if(c)lbOpen(l.map(x=>({src:x.src,pie:x.pie})),+c.dataset.i)};
+  }
+}
+function ruta(){
+  const m=decodeURIComponent(location.hash).match(/^#ver\/(proyectos|kurimi|fotografia)\/(.+)$/);
+  if(m){
+    if(!todo.classList.contains("on")){scrollAntes=scrollY;todo.classList.add("on");todo.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden"}
+    verTodo(m[1],m[2]);todo.scrollTop=0;
+  }else if(todo.classList.contains("on")){
+    todo.classList.remove("on");todo.setAttribute("aria-hidden","true");document.documentElement.style.overflow="";
+    tCont.innerHTML="";scrollTo(0,scrollAntes);
+  }
+}
+addEventListener("hashchange",()=>{abiertaDesdeLaPagina=true;ruta()});
+ruta();
+tFil.addEventListener("click",e=>{const b=e.target.closest("button");if(b)location.replace("#ver/"+b.dataset.r)});
+document.getElementById("tVolver").addEventListener("click",e=>{e.preventDefault();
+  if(abiertaDesdeLaPagina)history.back();else{history.replaceState(null,"",location.pathname);ruta()}});
 
 /* herramientas */
 document.getElementById("tabs").addEventListener("click",e=>{
