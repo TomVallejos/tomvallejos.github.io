@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tomás Vallejos · Realizador audiovisual y creador de contenido</title>
+<meta name="description" content="Portfolio de Tomás Vallejos: guion, dirección, fotografía, sonido, montaje y contenido para marcas. Egresado del IDAC, Buenos Aires.">
+<!-- vista previa al compartir (WhatsApp, LinkedIn, Facebook). Al publicar, cambiar SITIO por el link real -->
+<meta property="og:url" content="https://tomvallejos.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tomás Vallejos · Realizador audiovisual y creador de contenido">
+<meta property="og:description" content="Guion, dirección, fotografía, sonido, montaje y contenido para marcas. Egresado del IDAC.">
+<meta property="og:image" content="https://tomvallejos.github.io/media/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="media/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121212; --bg2:#1a1a1a; --card:#202020; --line:#2e2e2e;
+    --txt:#ececec; --mut:#9a9a9a; --acc:#f2a93b; --acc2:#e0533d;
+    --mono:'JetBrains Mono',monospace; --sans:'Archivo',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(18,18,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px}
+  nav .brand{font-weight:800;letter-spacing:.02em;white-space:nowrap}
+  nav .brand span{color:var(--acc)}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:.86rem;color:var(--mut)}
+  nav ul a:hover{color:var(--txt)}
+  .rec{font-family:var(--mono);font-size:.75rem;color:var(--mut);display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .rec i{width:8px;height:8px;border-radius:50%;background:var(--acc2);animation:blink 1.4s infinite}
+  @keyframes blink{50%{opacity:.2}}
+
+  header{min-height:100vh;display:flex;align-items:center;padding:110px 0 60px;position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,18,18,.94) 0%,rgba(18,18,18,.78) 45%,rgba(18,18,18,.55) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%);pointer-events:none}
+  .herobg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:saturate(.85)}
+  header .hero{z-index:2}
+  @media (prefers-reduced-motion:reduce){.herobg{display:none}}
+  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;position:relative}
+  .tc{font-family:var(--mono);color:var(--acc);font-size:.82rem;letter-spacing:.08em;margin-bottom:18px}
+  h1{font-size:clamp(3rem,8vw,6.2rem);font-weight:900;line-height:.92;letter-spacing:-.02em;text-transform:uppercase}
+  .roles{margin:22px 0 6px;font-size:1.35rem;color:var(--txt);font-weight:700}
+  .rolechips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+  .lead{max-width:490px;color:var(--mut);font-size:1rem}
+  .btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{padding:13px 24px;border-radius:999px;font-weight:700;font-size:.9rem;border:1px solid var(--line);transition:.2s;cursor:pointer;background:none;color:inherit;font-family:inherit}
+  .btn.pri{background:var(--acc);color:#141414;border-color:var(--acc)}
+  .btn.pri:hover{filter:brightness(1.08)}
+  .btn:not(.pri):hover{border-color:var(--txt)}
+
+  .slate{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  .slate .bar{height:34px;background:repeating-linear-gradient(-45deg,#ececec 0 22px,#141414 22px 44px)}
+  .slate .body{padding:24px}
+  .slate .row{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+  .slate .row:last-child{border-bottom:0}
+  .slate .cell{padding:14px 12px;border-right:1px solid var(--line)}
+  .slate .cell:last-child{border-right:0}
+  .slate .k{font-family:var(--mono);font-size:.65rem;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
+  .slate .v{font-size:1.9rem;font-weight:800;color:var(--acc);line-height:1.2}
+  .slate .v.s{font-size:1rem;color:var(--txt);font-weight:600;line-height:1.5}
+  .meters{padding:18px 12px 6px}
+  .meter{margin-bottom:11px}
+  .meter .lbl{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:5px}
+  .meter .lbl span:last-child{font-family:var(--mono);color:var(--mut);font-size:.72rem}
+  .meter .trk{height:6px;background:#2a2a2a;border-radius:3px;overflow:hidden}
+  .meter .fil{height:100%;width:0;background:linear-gradient(90deg,#5ec27a 0 65%,var(--acc) 65% 88%,var(--acc2) 88%);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+
+  section{padding:110px 0;border-top:1px solid var(--line)}
+  .num{font-family:var(--mono);color:var(--acc);font-size:.85rem}
+  h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;letter-spacing:-.01em;margin:6px 0 10px}
+  .sub{color:var(--mut);max-width:600px;margin-bottom:44px}
+
+  .player{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b0b0b;border:1px solid var(--line)}
+  .player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+  .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--mut);text-align:center;padding:20px;background:linear-gradient(135deg,#1c1c1c,#0d0d0d) center/cover}
+  .ph.img::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+  .ph > *{position:relative}
+  .ph .play{width:74px;height:74px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center}
+  .ph .play::after{content:"";border-left:20px solid var(--acc);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+  .ph small{font-family:var(--mono);font-size:.75rem;color:#ddd}
+  .reelmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px;font-family:var(--mono);font-size:.78rem;color:var(--mut)}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .filters button{background:none;border:1px solid var(--line);color:var(--mut);padding:8px 16px;border-radius:999px;font:600 .82rem var(--sans);cursor:pointer;transition:.2s}
+  .filters button.on,.filters button:hover{border-color:var(--acc);color:var(--txt)}
+  .filters button.on{background:rgba(242,169,59,.12)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+  .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s;pointer-events:none}
+  .pv.on{opacity:1}
+  .dest{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:22px;margin-bottom:56px}
+  .dcard{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;border:1px solid var(--line);min-height:250px;background:#111}
+  .dcard:first-child{grid-row:span 2;min-height:540px}
+  .dcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .dcard:hover img{transform:scale(1.04)}
+  .dcard .ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.25) 55%,transparent 100%)}
+  .dcard .tx{position:absolute;left:0;right:0;bottom:0;padding:22px 24px}
+  .dcard .lbl{font-family:var(--mono);font-size:.7rem;color:var(--acc);letter-spacing:.12em;text-transform:uppercase}
+  .dcard h3{font-size:1.5rem;font-weight:900;line-height:1.1;margin:6px 0 6px}
+  .dcard:first-child h3{font-size:2.3rem}
+  .dcard p{color:#cfcfcf;font-size:.9rem;max-width:520px;margin-bottom:10px}
+  .stills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
+  .stills img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;cursor:zoom-in;transition:opacity .2s}
+  .stills img:hover{opacity:.8}
+  @media (max-width:900px){.dest{grid-template-columns:1fr;grid-template-rows:none}.dcard:first-child{grid-row:auto;min-height:380px}}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s}
+  .proj:hover{transform:translateY(-4px);border-color:#4a4a4a}
+  .proj .thumb{aspect-ratio:16/9;position:relative;background:#111 center/cover;overflow:hidden}
+  .proj .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .proj:hover .thumb img{transform:scale(1.04)}
+  .proj .thumb .dur{position:absolute;right:10px;bottom:10px;font-family:var(--mono);font-size:.7rem;background:rgba(0,0,0,.7);padding:2px 7px;border-radius:4px}
+  .proj .info{padding:18px 20px 20px}
+  .proj .top{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:.72rem;color:var(--mut);margin-bottom:6px}
+  .proj h3{font-size:1.2rem;font-weight:800;line-height:1.25}
+  .proj p{color:var(--mut);font-size:.9rem;margin:6px 0 12px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-family:var(--mono);font-size:.68rem;padding:3px 9px;border-radius:4px;background:#2b2b2b;color:var(--txt)}
+  .tag.g{background:rgba(190,140,240,.15);color:#c9a2f5}
+  .tag.d{background:rgba(242,169,59,.16);color:var(--acc)}
+  .tag.f{background:rgba(106,164,240,.15);color:#8cbaf5}
+  .tag.s{background:rgba(94,194,122,.15);color:#7fd497}
+  .tag.m{background:rgba(224,83,61,.15);color:#f0806d}
+  .tag.p{background:rgba(80,200,210,.14);color:#7fd6de}
+  .tag.c{background:rgba(240,200,80,.12);color:#f3d27a}
+
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+  .modal.on{display:flex}
+  .modal .box{width:min(980px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;max-height:92vh;overflow-y:auto}
+  .modal .mi{padding:24px 28px 28px}
+  .modal .mi h3{font-size:1.6rem;font-weight:800;margin-bottom:4px}
+  .modal .mi .top{font-family:var(--mono);font-size:.78rem;color:var(--mut);margin-bottom:12px}
+  .modal .mi p{color:var(--mut);margin:12px 0}
+  .modal audio{width:100%;margin-top:8px}
+  .ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+  .ficha div{background:var(--card);border-radius:8px;padding:10px 12px;font-size:.85rem}
+  .ficha b{display:block;font-family:var(--mono);font-size:.66rem;color:var(--mut);font-weight:400;text-transform:uppercase;letter-spacing:.08em}
+  .close{position:fixed;top:16px;right:22px;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer;z-index:120;line-height:1}
+
+  /* Kurimi */
+  .case{max-width:860px;margin-bottom:46px}
+  .case .client{font-family:var(--mono);font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
+  .case h3{font-size:1.7rem;font-weight:800;margin:4px 0 10px;line-height:1.2}
+  .case p{color:var(--mut)}
+  .case ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:18px}
+  .case li{font-size:.9rem;padding-left:18px;position:relative}
+  .case li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:2px;background:var(--acc)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .stat b{display:block;font-size:2.1rem;font-weight:900;color:var(--acc);line-height:1.1}
+  .stat span{font-size:.82rem;color:var(--mut)}
+  .ktabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+  .ktabs button,.tabs button{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:11px 20px;border-radius:10px;font:700 .92rem var(--sans);cursor:pointer}
+  .ktabs button.on,.tabs button.on{color:#141414;background:var(--acc);border-color:var(--acc)}
+  .kpane{display:none}
+  .kpane.on{display:block}
+  .reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+  .reel{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line);cursor:pointer}
+  .reel img,.reel video{width:100%;height:100%;object-fit:cover}
+  .reel .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700;font-size:.9rem}
+  .reel .cap small{display:block;font-family:var(--mono);font-weight:400;font-size:.68rem;color:#bbb}
+  .reel .pbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.5);border:2px solid #fff;display:grid;place-items:center;transition:.2s}
+  .reel .pbtn::after{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+  .reel.playing .pbtn,.reel.playing .cap{opacity:0;pointer-events:none}
+  .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+  .post{position:relative;border-radius:10px;overflow:hidden;cursor:zoom-in;border:1px solid var(--line);aspect-ratio:4/5;background:#fff}
+  .post img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .post:hover img{transform:scale(1.03)}
+  .post .n{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:.66rem;background:rgba(0,0,0,.65);color:#fff;padding:2px 7px;border-radius:4px}
+  .stories{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+  .stories::-webkit-scrollbar{height:6px}.stories::-webkit-scrollbar-thumb{background:#444;border-radius:3px}
+  .story{flex:0 0 200px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;scroll-snap-align:start}
+  .story img{width:100%;height:100%;object-fit:cover}
+  .kfotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .kfoto{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;cursor:zoom-in;border:1px solid var(--line);background:#f4f4f2}
+  .kfoto img{width:100%;height:100%;object-fit:contain;padding:6%;transition:transform .4s}
+  .kfoto:hover img{transform:scale(1.04)}
+  .kfoto .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:.78rem;font-weight:700;color:#222;background:linear-gradient(transparent,rgba(244,244,242,.95))}
+  .note{font-family:var(--mono);font-size:.74rem;color:var(--mut);margin-top:16px}
+
+  /* galería */
+  .gal{columns:3 300px;column-gap:14px}
+  .ph-item{break-inside:avoid;margin-bottom:14px;border-radius:10px;overflow:hidden;position:relative;cursor:zoom-in;border:1px solid var(--line);background:#191919}
+  .ph-item img{width:100%;transition:transform .4s}
+  .ph-item:hover img{transform:scale(1.03)}
+  .ph-item .cap{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-family:var(--mono);font-size:.7rem;color:#ddd;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:.25s}
+  .ph-item:hover .cap{opacity:1}
+
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:110;display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px 70px}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:84vh;border-radius:6px}
+  .lb .cap{font-family:var(--mono);font-size:.8rem;color:var(--mut);margin-top:12px}
+  .lb .arr{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:2.6rem;cursor:pointer;padding:10px 16px;opacity:.7}
+  .lb .arr:hover{opacity:1}
+  .lb .prev{left:10px}.lb .next{right:10px}
+
+  /* guiones */
+  .scripts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .script{background:#f3efe6;color:#1c1c1c;border-radius:6px;padding:26px 24px 22px;font-family:'Courier New',Courier,monospace;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+  .script .gen{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:#7a7368}
+  .script h3{font-size:1.25rem;margin:10px 0 4px;text-transform:uppercase;font-weight:700}
+  .script .by{font-size:.78rem;color:#7a7368;margin-bottom:14px}
+  .script p{font-size:.86rem;line-height:1.5;flex:1}
+  .script a,.script .soon{margin-top:16px;font-family:var(--sans);font-weight:700;font-size:.82rem;align-self:flex-start;padding:8px 14px;border-radius:999px;border:1px solid #1c1c1c}
+  .script a:hover{background:#1c1c1c;color:#f3efe6}
+  .script .soon{border-style:dashed;color:#7a7368;border-color:#aaa}
+
+  /* trayectoria */
+  .tl{position:relative;padding-left:34px}
+  .tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .it{position:relative;margin-bottom:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .tl .it::before{content:"";position:absolute;left:-32px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+  .it .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .it h3{font-size:1.1rem;font-weight:800}
+  .it .yr{font-family:var(--mono);font-size:.78rem;color:var(--acc)}
+  .it .rol{color:var(--txt);font-weight:500;font-size:.92rem}
+  .it details{margin-top:10px;color:var(--mut);font-size:.9rem}
+  .it summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:.85rem}
+  .it ul{margin:10px 0 0 18px}
+
+  .tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+  .pane{display:none;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .pane.on{display:grid}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .tool h4{font-size:.72rem;font-family:var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--line);padding:5px 11px;border-radius:999px;font-size:.85rem}
+
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 18px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);color:var(--acc);font-size:.8rem}
+  .step h4{font-size:1.1rem;margin:8px 0 6px}
+  .step p{color:var(--mut);font-size:.86rem}
+
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .cc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;transition:border-color .2s}
+  a.cc:hover{border-color:var(--acc)}
+  .cc b{display:block;font-family:var(--mono);font-size:.7rem;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-weight:400;margin-bottom:6px}
+  .cc span{font-weight:600;word-break:break-word}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:.85rem;font-family:var(--mono)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1000px){ nav ul{display:none} }
+  @media (max-width:900px){
+    .hero,.case{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:520px){ .steps,.case ul{grid-template-columns:1fr} .grid{grid-template-columns:1fr} .story{flex-basis:160px} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="brand">Tomás Vallejos<span>.</span></a>
+    <ul>
+      <li><a href="#reel">Reel</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#kurimi">Contenido</a></li>
+      <li><a href="#fotografia">Fotografía</a></li>
+      <li><a href="#guiones">Guiones</a></li>
+      <li><a href="#trayectoria">Trayectoria</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="rec"><i></i>DISPONIBLE</div>
+  </div>
+</nav>
+
+<header>
+  <video class="herobg" src="media/hero.mp4?v=1796140702" poster="media/hero.jpg?v=1796140702" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="wrap hero">
+    <div>
+      <div class="tc" id="tc">00:00:00:00</div>
+      <h1>Tomás<br>Vallejos</h1>
+      <div class="roles">Realizador audiovisual y creador de contenido</div>
+      <div class="rolechips">
+        <span class="tag g">Guion</span><span class="tag d">Dirección</span><span class="tag f">Fotografía</span>
+        <span class="tag s">Sonido</span><span class="tag m">Montaje</span><span class="tag c">Contenido para marcas</span>
+      </div>
+      <p class="lead">Realizador Audiovisual Integral, egresado del Instituto de Arte Cinematográfico (IDAC). Escribo, dirijo, grabo imagen y sonido, y edito. Hoy llevo las redes de una marca de juguetes de madera: reels, posteos, historias y fotos de producto.</p>
+      <div class="btns">
+        <a href="#reel" class="btn pri">Ver reel</a>
+        <a href="#proyectos" class="btn">Ver trabajos</a>
+        <a href="media/cv.pdf" class="btn" download="CV Tomas Vallejos.pdf">Descargar CV</a>
+      </div>
+    </div>
+
+    <div class="slate reveal">
+      <div class="bar"></div>
+      <div class="body">
+        <div class="row">
+          <div class="cell"><div class="k">Proyectos</div><div class="v" id="nProy">13</div></div>
+          <div class="cell"><div class="k">Guiones</div><div class="v" id="nGui">4</div></div>
+          <div class="cell"><div class="k">Fotos</div><div class="v" id="nFotos">65</div></div>
+        </div>
+        <div class="row">
+          <div class="cell"><div class="k">Escuela</div><div class="v s">IDAC</div></div>
+          <div class="cell"><div class="k">Base</div><div class="v s">Buenos Aires</div></div>
+          <div class="cell"><div class="k">Egreso</div><div class="v s">2026</div></div>
+        </div>
+        <div class="meters">
+          <div class="meter"><div class="lbl"><span>Montaje</span><span>−6 dB</span></div><div class="trk"><div class="fil" data-w="92"></div></div></div>
+          <div class="meter"><div class="lbl"><span>Dirección</span><span>−8 dB</span></div><div class="trk"><div class="fil" data-w="86"></div></div></div>
+          <div class="meter"><div class="lbl"><span>Contenido para redes</span><span>−8 dB</span></div><div class="trk"><div class="fil" data-w="86"></div></div></div>
+          <div class="meter"><div class="lbl"><span>Fotografía</span><span>−9 dB</span></div><div class="trk"><div class="fil" data-w="84"></div></div></div>
+          <div class="meter"><div class="lbl"><span>Sonido</span><span>−9 dB</span></div><div class="trk"><div class="fil" data-w="82"></div></div></div>
+          <div class="meter"><div class="lbl"><span>Guion</span><span>−10 dB</span></div><div class="trk"><div class="fil" data-w="80"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="reel">
+  <div class="wrap">
+    <div class="num">01</div>
+    <h2>Reel</h2>
+    <p class="sub">Un minuto con lo mejor de mi trabajo.</p>
+    <div class="player reveal" id="reelPlayer"></div>
+    <div class="reelmeta"><span>REEL 2026</span><span>Montaje y mezcla: Tomás Vallejos</span></div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="num">02</div>
+    <h2>Proyectos</h2>
+    <p class="sub">Documentales, ficción, videoclips y ejercicios. En cada uno se ve qué hice yo.</p>
+    <div class="dest" id="dest"></div>
+    <div class="filters" id="filters">
+      <button class="on" data-f="todos">Todos</button>
+      <button data-f="Guion">Guion</button>
+      <button data-f="Dirección">Dirección</button>
+      <button data-f="Fotografía">Fotografía</button>
+      <button data-f="Sonido">Sonido</button>
+      <button data-f="Montaje">Montaje</button>
+      <button data-f="Producción">Producción</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="kurimi">
+  <div class="wrap">
+    <div class="num">03</div>
+    <h2>Contenido para marcas</h2>
+    <p class="sub">Community manager y creador de contenido para marcas. Hago todo: la idea, el guion, el rodaje, la edición, el diseño y la publicación.</p>
+
+    <div class="case reveal">
+      <div>
+        <div class="client">Cliente · 2026 — hoy</div>
+        <h3>Juegos Kurimi</h3>
+        <p>Marca argentina de juguetes didácticos de madera y cartón. Llevo su Instagram completo: armé la línea visual, escribo y filmo los reels y diseño cada posteo e historia.</p>
+        <ul>
+          <li>Guiones de reels</li>
+          <li>Rodaje y stop motion</li>
+          <li>Edición, color y sonido</li>
+          <li>Fotografía de producto</li>
+          <li>Diseño de posteos y carruseles</li>
+          <li>Diseño de historias diarias</li>
+          <li>Textos y calendario de publicación</li>
+          <li>Programación en Meta Business Suite</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ktabs" id="ktabs">
+      <button class="on" data-k="k-reels">Reels</button>
+      <button data-k="k-posts">Posteos</button>
+      <button data-k="k-hist">Historias</button>
+      <button data-k="k-fotos">Fotos</button>
+    </div>
+    <div class="kpane on" id="k-reels"><div class="reels" id="reels"></div><p class="note">Tocá un reel para reproducirlo.</p></div>
+    <div class="kpane" id="k-posts"><div class="posts" id="posts"></div><p class="note">Una selección de posteos publicados. Tocá uno para ver el carrusel completo.</p></div>
+    <div class="kpane" id="k-fotos"><div class="kfotos" id="kfotos"></div><p class="note">Fotografía de producto. Tocá una foto para verla grande.</p></div>
+    <div class="kpane" id="k-hist"><div class="stories" id="stories"></div><p class="note">Una selección de historias diseñadas. Deslizá para ver más.</p></div>
+
+  </div>
+</section>
+
+<section id="fotografia">
+  <div class="wrap">
+    <div class="num">04</div>
+    <h2>Fotografía</h2>
+    <p class="sub">Paisaje, fotografía de autor, retrato y eventos.</p>
+    <div class="filters" id="gfilters">
+      <button class="on" data-f="todos">Todas</button>
+      <button data-f="Paisaje">Paisaje</button>
+      <button data-f="Autor">De autor</button>
+      <button data-f="Retrato">Retrato</button>
+      <button data-f="Animales">Animales</button>
+      <button data-f="Eventos">Eventos</button>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section id="guiones">
+  <div class="wrap">
+    <div class="num">05</div>
+    <h2>Guiones</h2>
+    <p class="sub">Historias que escribí: terror, thriller psicológico, drama y comedia musical.</p>
+    <div class="scripts">
+      <div class="script reveal">
+        <div class="gen">Thriller psicológico</div>
+        <h3>El Hongo de Oregon</h3>
+        <div class="by">Guion de Tomás Vallejos</div>
+        <p>Pablo, de 22 años, se despierta de una pesadilla en la que lo obligan a tragar un hongo. Esa mañana descubre que su novia tiene ese mismo hongo tatuado en la espalda.</p>
+        <span class="soon">Disponible a pedido</span>
+      </div>
+      <div class="script reveal">
+        <div class="gen">Terror</div>
+        <h3>La Caja Roja</h3>
+        <div class="by">Guion de Tomás Vallejos</div>
+        <p>Zoe acaba de cumplir 19 y tiene todo por delante. Una noche termina sentada frente a la bruja Marie, que le pregunta por qué vino.</p>
+        <a href="media/guiones/la-caja-roja.pdf" target="_blank">Leer guion</a>
+      </div>
+      <div class="script reveal">
+        <div class="gen">Drama</div>
+        <h3>Melodía Interna</h3>
+        <div class="by">Guion de Tomás Vallejos</div>
+        <p>Pablo estudia una carrera que no lo llena y mira desde el colectivo a los chicos que cargan instrumentos. La música que lleva adentro empieza a pedir lugar.</p>
+        <a href="media/guiones/melodia-interna.pdf" target="_blank">Leer guion</a>
+      </div>
+      <div class="script reveal">
+        <div class="gen">Comedia musical · Filmado en 2024</div>
+        <h3>Winder: El Musical</h3>
+        <div class="by">Guion de Tomás Vallejos</div>
+        <p>Juan y Sofía se despiertan en un estudio abandonado después de escapar. Él está seguro de que ya nadie los puede atrapar.</p>
+        <a href="media/guiones/winder.pdf" target="_blank">Leer guion</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trayectoria">
+  <div class="wrap">
+    <div class="num">06</div>
+    <h2>Trayectoria</h2>
+    <p class="sub">Trabajo, rodajes y formación.</p>
+    <div class="tl">
+      <div class="it reveal">
+        <div class="top"><h3>Juegos Kurimi</h3><span class="yr">2026 — hoy</span></div>
+        <div class="rol">Community manager y creador de contenido</div>
+        <details><summary>Ver tareas</summary><ul>
+          <li>Guion, rodaje (stop motion y producto), edición y sonido de reels.</li>
+          <li>Diseño de posteos, carruseles e historias con línea visual propia.</li>
+          <li>Fotografía de producto.</li>
+          <li>Calendario de publicaciones y programación en Meta Business Suite.</li>
+        </ul></details>
+      </div>
+      <div class="it reveal">
+        <div class="top"><h3>Rodajes y cortos</h3><span class="yr">2023 — 2026</span></div>
+        <div class="rol">Dirección, sonido y montaje</div>
+        <details><summary>Ver tareas</summary><ul>
+          <li>Dirección colectiva del documental <i>99% Lucha</i>.</li>
+          <li>Dirección de sonido y mezcla en <i>CRAVE</i> (2024), cortometraje de Facundo Carbonelli, y en <i>Winder</i> (2023).</li>
+          <li>Dirección de <i>Winder: El Musical</i> (2024), sobre guion propio, y de <i>Hide and Fly</i> (2023).</li>
+          <li>Asistente de dirección en <i>El Olvido</i> (2023, dir. Tomi Varela).</li>
+          <li>Producción del documental <i>El camino del héroe</i> (2024, dir. Lucas Gómez).</li>
+          <li>Producción del cortometraje <i>Te vi entre las luces</i> (2026, dir. Valentín Álvarez), en proceso.</li>
+          <li>Dirección y montaje de documentales cortos, videoclips y ejercicios.</li>
+        </ul></details>
+      </div>
+      <div class="it reveal">
+        <div class="top"><h3>IDAC · Instituto de Arte Cinematográfico</h3><span class="yr">2023 — 2026</span></div>
+        <div class="rol">Realizador Audiovisual Integral · Avellaneda, Buenos Aires</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="herramientas">
+  <div class="wrap">
+    <div class="num">07</div>
+    <h2>Herramientas</h2>
+    <p class="sub">Lo que uso en cada etapa.</p>
+    <div class="tabs" id="tabs">
+      <button class="on" data-t="t-gui">Guion</button>
+      <button data-t="t-dir">Dirección</button>
+      <button data-t="t-fot">Fotografía</button>
+      <button data-t="t-son">Sonido</button>
+      <button data-t="t-mon">Montaje</button>
+      <button data-t="t-con">Contenido</button>
+    </div>
+    <div class="pane on" id="t-gui">
+      <div class="tool"><h4>Escritura</h4><div class="chips"><span class="chip">Ficción</span><span class="chip">Documental</span><span class="chip">Guiones para redes</span></div></div>
+      <div class="tool"><h4>Desarrollo</h4><div class="chips"><span class="chip">Idea y sinopsis</span><span class="chip">Escaleta</span><span class="chip">Guion literario</span><span class="chip">Reescritura</span></div></div>
+      <div class="tool"><h4>Programas</h4><div class="chips"><span class="chip">Word</span><span class="chip">Google Docs</span></div></div>
+    </div>
+    <div class="pane" id="t-dir">
+      <div class="tool"><h4>Puesta</h4><div class="chips"><span class="chip">Guion técnico</span><span class="chip">Storyboard</span><span class="chip">Planta de cámara</span></div></div>
+      <div class="tool"><h4>Preproducción</h4><div class="chips"><span class="chip">Desglose</span><span class="chip">Plan de rodaje</span><span class="chip">Casting</span></div></div>
+      <div class="tool"><h4>Set</h4><div class="chips"><span class="chip">Dirección de actores</span><span class="chip">Documental</span><span class="chip">Equipos chicos</span></div></div>
+    </div>
+    <div class="pane" id="t-fot">
+      <div class="tool"><h4>Cámaras</h4><div class="chips"><span class="chip">Nikon D5200</span><span class="chip">Nikkor 18-55 mm</span><span class="chip">Nikkor 70-300 mm</span></div></div>
+      <div class="tool"><h4>Luz</h4><div class="chips"><span class="chip">Luz natural</span><span class="chip">Luz práctica</span><span class="chip">Color en cámara</span></div></div>
+      <div class="tool"><h4>Revelado</h4><div class="chips"><span class="chip">Lightroom</span><span class="chip">Photoshop</span><span class="chip">Producto en fondo blanco</span></div></div>
+    </div>
+    <div class="pane" id="t-son">
+      <div class="tool"><h4>Sonido directo</h4><div class="chips"><span class="chip">[Grabador]</span><span class="chip">Boom</span><span class="chip">Corbateros</span></div></div>
+      <div class="tool"><h4>Posproducción</h4><div class="chips"><span class="chip">Pro Tools</span><span class="chip">Audition</span><span class="chip">Ambientes</span><span class="chip">Foley</span></div></div>
+      <div class="tool"><h4>Mezcla</h4><div class="chips"><span class="chip">Diálogos</span><span class="chip">Música</span><span class="chip">Niveles por plataforma</span></div></div>
+    </div>
+    <div class="pane" id="t-mon">
+      <div class="tool"><h4>Edición</h4><div class="chips"><span class="chip">Premiere Pro</span><span class="chip">After Effects</span><span class="chip">CapCut</span></div></div>
+      <div class="tool"><h4>Color</h4><div class="chips"><span class="chip">Lumetri (Premiere)</span><span class="chip">Blanco y negro</span></div></div>
+      <div class="tool"><h4>Formatos</h4><div class="chips"><span class="chip">Cine 16:9</span><span class="chip">Reels 9:16</span><span class="chip">Tráilers</span><span class="chip">Videoclips</span></div></div>
+    </div>
+    <div class="pane" id="t-con">
+      <div class="tool"><h4>Redes</h4><div class="chips"><span class="chip">Instagram</span><span class="chip">Meta Business Suite</span><span class="chip">Calendario editorial</span></div></div>
+      <div class="tool"><h4>Diseño</h4><div class="chips"><span class="chip">Canva</span><span class="chip">Posteos y carruseles</span><span class="chip">Historias</span><span class="chip">Flyers</span></div></div>
+      <div class="tool"><h4>Video para redes</h4><div class="chips"><span class="chip">Stop motion</span><span class="chip">Producto</span><span class="chip">Ganchos y textos en pantalla</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="wrap">
+    <div class="num">08</div>
+    <h2>Cómo trabajo</h2>
+    <p class="sub">Puedo hacer el recorrido completo o sumarme a una sola etapa.</p>
+    <div class="steps">
+      <div class="step reveal"><h4>Idea</h4><p>Entender qué hay que contar y para quién.</p></div>
+      <div class="step reveal"><h4>Guion</h4><p>Bajar la idea a escenas, planos y tiempos.</p></div>
+      <div class="step reveal"><h4>Rodaje</h4><p>Dirigir y cuidar la imagen y el sonido desde la primera toma.</p></div>
+      <div class="step reveal"><h4>Montaje</h4><p>Encontrar el ritmo y sacar lo que sobra.</p></div>
+      <div class="step reveal"><h4>Entrega</h4><p>Mezcla, color y el formato justo para cada pantalla.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="num">09</div>
+    <h2>Contacto</h2>
+    <p class="sub">¿Tenés un proyecto? Escribime y lo charlamos.</p>
+    <div class="contact">
+      <a class="cc" href="mailto:ignaciovallejos609@gmail.com"><b>Mail</b><span>ignaciovallejos609@gmail.com</span></a>
+      <a class="cc" href="https://wa.me/5491131100794" target="_blank"><b>WhatsApp</b><span>+54 9 11 3110-0794</span></a>
+      <a class="cc" href="https://instagram.com/[usuario]" target="_blank"><b>Instagram</b><span>[@usuario]</span></a>
+      <div class="cc"><b>Ubicación</b><span>Buenos Aires, Argentina</span></div>
+    </div>
+    <div class="btns"><a class="btn pri" href="mailto:ignaciovallejos609@gmail.com">Mandar mail</a><a class="btn" href="media/cv.pdf" download="CV Tomas Vallejos.pdf">Descargar CV</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 · Tomás Vallejos</span><span>Guion · Dirección · Fotografía · Sonido · Montaje · Contenido</span></div></footer>
+
+<div class="modal" id="modal">
+  <button class="close" id="close" aria-label="Cerrar">×</button>
+  <div class="box">
+    <div class="player" id="mPlayer" style="border-radius:0;border:0"></div>
+    <div class="mi">
+      <div class="top" id="mTop"></div>
+      <h3 id="mTit"></h3>
+      <div class="tags" id="mTags"></div>
+      <p id="mDesc"></p>
+      <div id="mAudio"></div>
+      <div class="stills" id="mStills"></div>
+      <div class="ficha" id="mFicha"></div>
+    </div>
+  </div>
+</div>
+
+<div class="lb" id="lb">
+  <button class="close" id="lbClose" aria-label="Cerrar">×</button>
+  <button class="arr prev" id="lbPrev" aria-label="Anterior">‹</button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+  <button class="arr next" id="lbNext" aria-label="Siguiente">›</button>
+</div>
+
+<script src="media/datos.js?v=1796147194"></script>
+<script>
+/* ===== PROYECTOS =====
+   video: pegá el link de YouTube o Vimeo tal cual (ej. "https://youtu.be/XXXXXXXXXXX").
+   Mientras esté vacío se muestra el fotograma.
+   REEL: link de YouTube/Vimeo, o "media/reel.mp4" si lo dejás como archivo. Vacío = la sección Reel no aparece. */
+const REEL = "media/reel.mp4?v=1796149740";   // cuando lo subas a YouTube, podés poner el link acá
+const PROYECTOS = [
+  {tit:"Winder: El Musical", anio:"2024", tipo:"Cortometraje · Ficción musical", dur:"4:55", img:"musical",
+   roles:["Guion","Dirección"], desc:"Juan y Sofía escapan de un estudio abandonado, pero salir es la parte fácil. Lo dirigí sobre un guion propio.",
+   ficha:{"Guion y dirección":"Tomás Vallejos"}, video:""},
+  {tit:"El camino del héroe", anio:"2024", tipo:"Documental", dur:"18:23", img:"heroe",
+   roles:["Producción"], desc:"Un documental sobre hacer cine: quienes lo hacen, cómo se filma y qué los empuja a seguir.",
+   ficha:{"Dirección":"Lucas Gómez","Mi rol":"Producción"}, video:""},
+  {tit:"99% Lucha", anio:"2023", tipo:"Documental", dur:"7:39", img:"lucha",
+   roles:["Dirección"], desc:"Un gimnasio de lucha libre por dentro: los entrenamientos, las caídas ensayadas y la gente detrás del show.",
+   ficha:{"Dirección":"Carbonelli, Gutiérrez, Leguizamón, Vallejos, De Marco, Pascuzzi, Schneider, Álvarez","Producción":"IDAC"}, video:""},
+  {tit:"CRAVE", anio:"2024", tipo:"Cortometraje · Ficción", dur:"21:25", img:"crave",
+   roles:["Sonido"], desc:"Drama familiar en una casa que se viene abajo de a poco. Estuve a cargo de la dirección de sonido y la mezcla.",
+   ficha:{"Dirección":"Facundo Carbonelli","Mi rol":"Dirección de sonido y mezcla"}, video:""},
+  {tit:"Winder", anio:"2023", tipo:"Cortometraje · Ficción", dur:"7:36", img:"winder",
+   roles:["Sonido"], desc:"Cortometraje de ficción en el que estuve a cargo de la dirección de sonido y la mezcla.",
+   ficha:{"Mi rol":"Dirección de sonido y mezcla"}, video:""},
+  {tit:"Hide and Fly", anio:"2023", tipo:"Cortometraje", dur:"3:49", img:"hide",
+   roles:["Dirección"], desc:"Filmado como si fuera una cámara casera: una persecución por patios, techos y garajes.",
+   ficha:{"Mi rol":"Dirección"}, video:""},
+  {tit:"El Olvido", anio:"2023", tipo:"Cortometraje · Práctico IDAC", dur:"1:41", img:"olvido",
+   roles:["Asistente de dirección"], desc:"Un hombre, una oficina a oscuras y una orden de desalojo. Fui asistente de dirección.",
+   ficha:{"Guion y dirección":"Tomi Varela","Mi rol":"Asistente de dirección"}, video:""},
+  {tit:"Better Call Fabio", anio:"2024", tipo:"Documental · Blanco y negro", dur:"4:30", img:"fabio",
+   roles:["Dirección","Fotografía","Montaje"], desc:"Retrato en blanco y negro de un taller de carpintería y del hombre que lo trabaja.",
+   ficha:{"Mi rol":"Dirección, cámara y montaje"}, video:""},
+  {tit:"Gastón Pintor", anio:"2024", tipo:"Documental", dur:"3:28", img:"gaston",
+   roles:["Dirección","Fotografía","Montaje"], desc:"Gastón pinta piezas de madera en su taller. Un corto sobre el color, el oficio y la repetición.",
+   ficha:{"Mi rol":"Dirección, cámara y montaje"}, video:""},
+  {tit:"Buenos Muchachos — tráiler", anio:"2025", tipo:"Montaje · Tráiler", dur:"2:15", img:"muchachos",
+   roles:["Montaje"], desc:"Un tráiler nuevo de Goodfellas para su vuelta a los cines: ritmo, tipografía y música.",
+   ficha:{"Mi rol":"Montaje y gráfica","Ejercicio":"TP de montaje"}, video:""},
+  {tit:"La Danza de los Principiantes", anio:"[2026]", tipo:"Videoclip · Trabajo independiente", dur:"6:04", img:"visualizer",
+   roles:["Dirección","Fotografía","Montaje"], desc:"Visualizer para Aaron y Tom, con la luz de un encendedor y la letra en pantalla.",
+   ficha:{"Artistas":"Aaron y Tom","Mi rol":"Dirección, cámara y montaje"}, video:""},
+  {tit:"Despedida 2024", anio:"2024", tipo:"Video de viaje", dur:"3:12", img:"despedida",
+   roles:["Dirección","Fotografía","Montaje"], desc:"Un viaje de amigos a la costa para despedir el año.",
+   ficha:{"Mi rol":"Cámara y montaje"}, video:""},
+  {tit:"El Parcial", anio:"2024", tipo:"Cortometraje · Comedia", dur:"1:43", img:"parcial",
+   roles:["Sonido","Montaje"], desc:"Un examen, un aula y un alumno con anteojos de sol que tiene un plan.",
+   ficha:{"Mi rol":"Sonido y montaje"}, video:""},
+  {tit:"Destello Nebuloso", anio:"2025", tipo:"Cortometraje · Ficción", dur:"18:34", img:"destello",
+   roles:["Asistente de fotografía"], desc:"Una noche que empieza en un boliche y termina en una plaza: un golpe, un llamado y un reencuentro. Fui asistente de fotografía.",
+   ficha:{"Dirección y guion":"Martín Ciro Gutiérrez","Dirección de fotografía":"Alan Luna","Mi rol":"Asistente de fotografía"}, video:""},
+  {tit:"Destello Nebuloso · composición musical", anio:"2025", tipo:"Sonido · Composición musical", dur:"3:01", img:"compilado",
+   roles:["Sonido"], desc:"Composición y edición musical sobre escenas del cortometraje Destello Nebuloso.",
+   ficha:{"Mi rol":"Composición musical"}, video:""},
+  {tit:"Conocer el cuerpo", anio:"2025", tipo:"Corto experimental", dur:"2:57", img:"estetica1",
+   roles:["Dirección"], desc:"Corto experimental: la piel, las texturas y una casa vieja.",
+   ficha:{"Dirección":"Carbonelli, Vallejos, Gutiérrez"}, video:""},
+  {tit:"El Dolor Fantasma", anio:"2025", tipo:"Cortometraje", dur:"3:21", img:"estetica2",
+   roles:["Dirección"], desc:"Alguien corre entre los árboles, escapando de algo que no se ve.",
+   ficha:{"Dirección":"Carbonelli, Vallejos, Gutiérrez"}, video:""},
+  {tit:"Ambientación", anio:"[2024]", tipo:"Sonido · Diseño sonoro", dur:"Audio", img:"",
+   roles:["Sonido"], desc:"Trabajo de ambientación sonora: un espacio construido solo con sonido. Escuchalo con auriculares.",
+   ficha:{"Sonido":"Echavarria, Vallejos"}, video:"", audio:"media/audio/ambientacion.mp3"},
+];
+/* ===================== */
+
+const cls={"Guion":"g","Dirección":"d","Asistente de dirección":"d","Fotografía":"f","Asistente de fotografía":"f","Sonido":"s","Montaje":"m","Producción":"p"};
+const tags=r=>r.map(x=>`<span class="tag ${cls[x]||""}">${x}</span>`).join("");
+const vidId=v=>{ // acepta "youtube:ID", "vimeo:ID" o el link completo
+  if(!v)return null; let m;
+  if((m=v.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)))return["youtube",m[1]];
+  if((m=v.match(/vimeo\.com\/(?:video\/)?(\d+)/)))return["vimeo",m[1]];
+  const k=v.split(":");return k.length===2?k:null;
+};
+const embed=(v,img,txt)=>{
+  if(v&&/\.mp4(\?|$)/i.test(v)) return `<video src="${v}" controls playsinline preload="metadata" ${img?`poster="${img}"`:""}></video>`;
+  const id=vidId(v);
+  if(!id) return `<div class="ph ${img?"img":""}" style="${img?`background-image:url('${img}')`:""}"><div class="play"></div><small>${txt||"Video próximamente"}</small></div>`;
+  const src=id[0]==="vimeo"?`https://player.vimeo.com/video/${id[1]}?title=0&byline=0&portrait=0`:`https://www.youtube-nocookie.com/embed/${id[1]}?rel=0`;
+  return `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+};
+const thumb=p=>p.img?`media/proyectos/${p.img}.jpg?v=1796147194`:"";
+
+if(vidId(REEL)||/\.mp4/i.test(REEL)) document.getElementById("reelPlayer").innerHTML=embed(REEL,"media/reel.jpg?v=1796148957");
+else document.getElementById("reel").style.display="none"; // la sección aparece sola cuando pegues el link del reel
+document.getElementById("nProy").textContent=PROYECTOS.length;
+
+/* proyectos */
+const DEST=["Winder: El Musical","El camino del héroe","CRAVE"]; // proyectos destacados, en orden
+const destI=DEST.map(t=>PROYECTOS.findIndex(p=>p.tit===t)).filter(i=>i>=0);
+document.getElementById("dest").innerHTML=destI.map(i=>{const p=PROYECTOS[i];return `
+  <article class="dcard reveal" data-i="${i}"><img src="${thumb(p)}" alt="${p.tit}"><div class="ov"></div>
+    <div class="tx"><div class="lbl">${p.tipo} · ${p.anio}</div><h3>${p.tit}</h3><p>${p.desc}</p><div class="tags">${tags(p.roles)}</div></div>
+  </article>`}).join("");
+const grid=document.getElementById("grid");
+function render(f){
+  grid.innerHTML=PROYECTOS.map((p,i)=>(f==="todos"&&destI.includes(i))?"":(f==="todos"||p.roles.includes(f)||p.roles.includes("Asistente de "+f.toLowerCase()))?`
+    <article class="proj" data-i="${i}">
+      <div class="thumb">${p.img?`<img src="${thumb(p)}" alt="${p.tit}" loading="lazy">`:`<div class="ph"><div class="play"></div><small>AUDIO</small></div>`}<span class="dur">${p.dur}</span></div>
+      <div class="info">
+        <div class="top"><span>${p.tipo}</span><span>${p.anio}</span></div>
+        <h3>${p.tit}</h3><p>${p.desc}</p><div class="tags">${tags(p.roles)}</div>
+      </div>
+    </article>`:"").join("");
+}
+render("todos");
+document.getElementById("filters").addEventListener("click",e=>{
+  if(e.target.tagName!=="BUTTON")return;
+  document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on",b===e.target));
+  render(e.target.dataset.f);
+});
+const modal=document.getElementById("modal");
+function abrir(i){
+  const p=PROYECTOS[i];
+  document.getElementById("mPlayer").innerHTML=p.audio?`<div class="ph"><div class="play"></div><small>Diseño sonoro</small></div>`:embed(p.video,thumb(p));
+  document.getElementById("mTop").textContent=`${p.tipo} · ${p.anio} · ${p.dur}`;
+  document.getElementById("mTit").textContent=p.tit;
+  document.getElementById("mTags").innerHTML=tags(p.roles);
+  document.getElementById("mDesc").textContent=p.desc;
+  document.getElementById("mAudio").innerHTML=p.audio?`<audio controls preload="none" src="${p.audio}"></audio>`:"";
+  document.getElementById("mFicha").innerHTML=Object.entries(p.ficha).map(([k,v])=>`<div><b>${k}</b>${v}</div>`).join("");
+  const st=(MEDIA.stills||{})[p.img]||[];
+  document.getElementById("mStills").innerHTML=st.map((x,j)=>`<img src="${x}" alt="${p.tit} · fotograma ${j+1}" data-j="${j}" loading="lazy">`).join("");
+  document.getElementById("mStills").onclick=e=>{const im=e.target.closest("img");if(im)lbOpen(st.map((x,j)=>({src:x,pie:`${p.tit} · ${j+1}/${st.length}`})),+im.dataset.j)};
+  modal.classList.add("on");
+}
+grid.addEventListener("click",e=>{const c=e.target.closest(".proj");if(c)abrir(+c.dataset.i)});
+document.getElementById("dest").addEventListener("click",e=>{const c=e.target.closest(".dcard");if(c)abrir(+c.dataset.i)});
+const cerrar=()=>{modal.classList.remove("on");document.getElementById("mPlayer").innerHTML="";document.getElementById("mAudio").innerHTML=""};
+document.getElementById("close").onclick=cerrar;
+modal.addEventListener("click",e=>{if(e.target===modal)cerrar()});
+
+/* visor de imágenes (fotos, posteos, historias) */
+const lb=document.getElementById("lb");let lbList=[],lbI=0;
+function lbShow(){const it=lbList[lbI];document.getElementById("lbImg").src=it.src;document.getElementById("lbCap").textContent=it.pie||`${lbI+1} / ${lbList.length}`;
+  document.getElementById("lbPrev").style.visibility=document.getElementById("lbNext").style.visibility=lbList.length>1?"visible":"hidden"}
+function lbOpen(list,i){lbList=list;lbI=i;lbShow();lb.classList.add("on")}
+const lbMove=d=>{lbI=(lbI+d+lbList.length)%lbList.length;lbShow()};
+document.getElementById("lbPrev").onclick=()=>lbMove(-1);
+document.getElementById("lbNext").onclick=()=>lbMove(1);
+document.getElementById("lbClose").onclick=()=>lb.classList.remove("on");
+lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("on")});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){cerrar();lb.classList.remove("on")}
+  if(lb.classList.contains("on")){if(e.key==="ArrowLeft")lbMove(-1);if(e.key==="ArrowRight")lbMove(1)}
+});
+
+/* Kurimi */
+document.getElementById("nFotos").textContent=MEDIA.fotos.length;
+const reels=document.getElementById("reels");
+reels.innerHTML=MEDIA.reels.map((r,i)=>`<div class="reel" data-i="${i}"><img src="${r.poster}" alt="${r.tit}" loading="lazy"><div class="pbtn"></div><div class="cap">${r.tit}<small>${Math.floor(r.dur/60)}:${String(r.dur%60).padStart(2,"0")}</small></div></div>`).join("");
+reels.addEventListener("click",e=>{
+  const c=e.target.closest(".reel");if(!c)return;
+  c.querySelectorAll(".pv").forEach(x=>x.remove());
+  const v=c.querySelector("video:not(.pv)");
+  if(v){v.paused?v.play():v.pause();return}
+  document.querySelectorAll(".reel video:not(.pv)").forEach(x=>{const r=x.closest(".reel");x.remove();r.classList.remove("playing")});
+  const r=MEDIA.reels[c.dataset.i];
+  const vid=document.createElement("video");Object.assign(vid,{src:r.src,poster:r.poster,controls:true,playsInline:true,autoplay:true});
+  vid.style.cssText="position:absolute;inset:0";c.appendChild(vid);c.classList.add("playing");
+});
+document.getElementById("posts").innerHTML=MEDIA.posts.map((p,i)=>`<div class="post" data-i="${i}"><img src="${p.slides[0]}" alt="${p.tit}" loading="lazy">${p.slides.length>1?`<span class="n">1/${p.slides.length}</span>`:""}</div>`).join("");
+document.getElementById("posts").addEventListener("click",e=>{
+  const c=e.target.closest(".post");if(!c)return;const p=MEDIA.posts[c.dataset.i];
+  lbOpen(p.slides.map((s,j)=>({src:s,pie:`${p.tit} · ${j+1}/${p.slides.length}`})),0);
+});
+document.getElementById("stories").innerHTML=MEDIA.historias.map((s,i)=>`<div class="story" data-i="${i}"><img src="${s}" alt="Historia ${i+1}" loading="lazy"></div>`).join("");
+document.getElementById("stories").addEventListener("click",e=>{
+  const c=e.target.closest(".story");if(!c)return;
+  lbOpen(MEDIA.historias.map(s=>({src:s})),+c.dataset.i);
+});
+document.getElementById("kfotos").innerHTML=MEDIA.fotos_kurimi.map((f,i)=>`<div class="kfoto" data-i="${i}"><img src="${f.min}" alt="${f.pie}" loading="lazy"><div class="cap">${f.pie}</div></div>`).join("");
+document.getElementById("kfotos").addEventListener("click",e=>{
+  const c=e.target.closest(".kfoto");if(!c)return;
+  lbOpen(MEDIA.fotos_kurimi.map(f=>({src:f.src,pie:f.pie})),+c.dataset.i);
+});
+document.getElementById("ktabs").addEventListener("click",e=>{
+  if(e.target.tagName!=="BUTTON")return;
+  document.querySelectorAll("#ktabs button").forEach(b=>b.classList.toggle("on",b===e.target));
+  document.querySelectorAll(".kpane").forEach(p=>p.classList.toggle("on",p.id===e.target.dataset.k));
+  document.querySelectorAll(".reel video").forEach(v=>v.pause());
+});
+
+/* galería */
+const gal=document.getElementById("gal");let galList=[];
+function renderGal(f){
+  galList=MEDIA.fotos.filter(x=>f==="todos"||x.cat===f);
+  gal.innerHTML=galList.map((x,i)=>`<div class="ph-item" data-i="${i}"><img src="${x.min}" alt="${x.pie}" width="${x.w}" height="${x.h}" style="height:auto" loading="lazy"><div class="cap">${x.pie}</div></div>`).join("");
+}
+renderGal("todos");
+document.getElementById("gfilters").addEventListener("click",e=>{
+  if(e.target.tagName!=="BUTTON")return;
+  document.querySelectorAll("#gfilters button").forEach(b=>b.classList.toggle("on",b===e.target));
+  renderGal(e.target.dataset.f);
+});
+gal.addEventListener("click",e=>{const c=e.target.closest(".ph-item");if(!c)return;lbOpen(galList.map(x=>({src:x.src,pie:x.pie})),+c.dataset.i)});
+
+/* herramientas */
+document.getElementById("tabs").addEventListener("click",e=>{
+  if(e.target.tagName!=="BUTTON")return;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b===e.target));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===e.target.dataset.t));
+});
+
+/* contador automático de guiones */
+document.getElementById("nGui").textContent=document.querySelectorAll(".script").length;
+
+/* adelanto al pasar el mouse (solo en compu; en celular se toca como siempre) */
+if(matchMedia("(hover:hover)").matches){
+  const pvOn=(box,src,after)=>{
+    if(!src||box.querySelector(".pv"))return;
+    const v=document.createElement("video");Object.assign(v,{src,muted:true,loop:true,playsInline:true,preload:"auto"});
+    v.className="pv";v.setAttribute("aria-hidden","true");
+    after?after.after(v):box.appendChild(v);
+    v.play().then(()=>v.classList.add("on")).catch(()=>{});
+  };
+  const pvOff=box=>{const v=box&&box.querySelector(".pv");if(v){v.pause();v.remove()}};
+  const prevDe=i=>{const p=PROYECTOS[i];return p&&p.img?(MEDIA.prev||{})[p.img]:null};
+  document.addEventListener("mouseover",e=>{
+    const pr=e.target.closest(".proj");
+    if(pr&&!pr.contains(e.relatedTarget)){const th=pr.querySelector(".thumb");pvOn(th,prevDe(+pr.dataset.i),th.querySelector("img"))}
+    const dc=e.target.closest(".dcard");
+    if(dc&&!dc.contains(e.relatedTarget))pvOn(dc,prevDe(+dc.dataset.i),dc.querySelector("img"));
+    const rl=e.target.closest(".reel");
+    if(rl&&!rl.contains(e.relatedTarget)&&!rl.classList.contains("playing"))pvOn(rl,MEDIA.reels[rl.dataset.i].src,rl.querySelector("img"));
+  });
+  document.addEventListener("mouseout",e=>{
+    for(const sel of[".proj",".dcard",".reel"]){const b=e.target.closest(sel);
+      if(b&&!b.contains(e.relatedTarget))pvOff(sel===".proj"?b.querySelector(".thumb"):b)}
+  });
+}
+
+/* código de tiempo */
+const tc=document.getElementById("tc"),t0=performance.now(),z=n=>String(n).padStart(2,"0");
+(function tick(){const f=Math.floor((performance.now()-t0)/1000*24);
+  tc.textContent=`${z(Math.floor(f/86400))}:${z(Math.floor(f/1440)%60)}:${z(Math.floor(f/24)%60)}:${z(f%24)}`;requestAnimationFrame(tick)})();
+
+/* aparición al hacer scroll + vúmetros */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");
+  en.target.querySelectorAll(".fil").forEach(f=>f.style.width=f.dataset.w+"%");io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
