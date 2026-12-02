@@ -612,7 +612,7 @@
   <button class="arr next" id="lbNext" aria-label="Siguiente">›</button>
 </div>
 
-<script src="media/datos.js?v=1796147194"></script>
+<script src="media/datos.js?v=1796175044"></script>
 <script>
 /* ===== PROYECTOS =====
    video: pegá el link de YouTube o Vimeo tal cual (ej. "https://youtu.be/XXXXXXXXXXX").
@@ -692,7 +692,7 @@ const embed=(v,img,txt)=>{
   const src=id[0]==="vimeo"?`https://player.vimeo.com/video/${id[1]}?title=0&byline=0&portrait=0`:`https://www.youtube-nocookie.com/embed/${id[1]}?rel=0`;
   return `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
 };
-const thumb=p=>p.img?`media/proyectos/${p.img}.jpg?v=1796147194`:"";
+const thumb=p=>p.img?`media/proyectos/${p.img}.jpg?v=1796175044`:"";
 
 if(vidId(REEL)||/\.mp4/i.test(REEL)) document.getElementById("reelPlayer").innerHTML=embed(REEL,"media/reel.jpg?v=1796148957");
 else document.getElementById("reel").style.display="none"; // la sección aparece sola cuando pegues el link del reel
