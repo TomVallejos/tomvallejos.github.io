@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://tomvallejos.github.io/marcas/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tom's · Contenido y videos para marcas">
-<meta property="og:description" content="Tu producto, filmado como una película. Reels, fotos de producto y redes desde Lanús.">
+<meta property="og:description" content="Tu producto, filmado para que venda. Reels, fotos de producto y redes desde Lanús.">
 <meta property="og:image" content="https://tomvallejos.github.io/media/toms/icono.jpg">
 <meta name="theme-color" content="#0e0b09">
 <link rel="icon" href="../media/toms/icono.jpg" type="image/jpeg">
@@ -165,11 +165,19 @@
   .premiere p{color:var(--mut);font-size:.95rem;margin-top:4px}
   .premiere .monto{font-family:var(--tit);font-size:2.4rem;white-space:nowrap;color:var(--glow)}
   @media(max-width:760px){.premiere{grid-template-columns:1fr;gap:14px}.premiere .badge{justify-self:start}}
-  .sueltos{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  @media(max-width:760px){.sueltos{grid-template-columns:1fr}}
-  .sueltos div{border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:4px}
-  .sueltos span{font-size:.9rem;color:var(--mut)}
-  .sueltos b{font-family:var(--tit);font-weight:400;font-size:1.5rem;white-space:nowrap}
+  .pieza{margin-top:64px}
+  .pieza h3{font-size:clamp(1.8rem,4vw,2.6rem)}
+  .pieza p{color:var(--mut);margin-top:8px}
+  .carta{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  @media(max-width:840px){.carta{grid-template-columns:1fr}}
+  .grupo{border:1.5px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--panel)}
+  .grupo h4{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--acc);text-transform:uppercase;margin-bottom:6px}
+  .grupo dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .grupo dl>div:last-child{border-bottom:0;padding-bottom:0}
+  .grupo dt{font-weight:700}
+  .grupo dt small{display:block;font-weight:500;font-size:.85rem;color:var(--mut);margin-top:2px}
+  .grupo dd{font-family:var(--tit);font-size:1.5rem;white-space:nowrap;text-align:right;line-height:1.1}
+  .grupo dd small{display:block;font:600 .72rem var(--sans);color:var(--mut)}
   .fine{font-size:.85rem;color:var(--mut);margin-top:18px}
 
   /* preguntas como subtítulos */
@@ -232,7 +240,7 @@
     </div>
     <div class="hero">
       <div>
-        <h1>Tu producto, filmado como <em>una película</em></h1>
+        <h1>Tu producto, filmado para que <em>venda</em></h1>
         <p class="sub">Reels publicitarios, fotos de producto y redes para marcas y emprendimientos. Escribo, filmo, grabo el sonido, edito y publico: todo en un mismo lugar.</p>
         <div class="btns">
           <a class="btn pri" href="https://wa.me/5491131100794" target="_blank" rel="noopener">Escribime por WhatsApp</a>
@@ -362,10 +370,28 @@
       <div><h3>Sesión piloto</h3><p>Una jornada corta en el estudio, 4 reels y 10 fotos. Para probar antes de elegir un plan. Solo para las primeras 3 marcas.</p></div>
       <span class="monto">$150.000</span>
     </div>
-    <div class="sueltos">
-      <div><span>Reel publicitario de producto</span><b>$80.000</b></div>
-      <div><span>Jornada de fotos (hasta 30 editadas)</span><b>$200.000</b></div>
-      <div><span>Video de lanzamiento o campaña</span><b>desde $350.000</b></div>
+    <div class="pieza">
+      <h3>Sin plan: por pieza</h3>
+      <p>Para cuando necesitás algo puntual. Me llamás, lo hacemos y listo.</p>
+    </div>
+    <div class="carta">
+      <div class="grupo">
+        <h4>Video</h4>
+        <dl>
+          <div><dt>Reel de producto<small>Filmado en mi estudio, con guion, edición y sonido</small></dt><dd>$80.000</dd></div>
+          <div><dt>Reel en tu lugar<small>Voy a tu local, taller o evento y filmo el proceso, el equipo o lo que pase ahí. Incluye la visita</small></dt><dd>$120.000</dd></div>
+          <div><dt>Reel extra de la misma visita<small>Otro reel con lo que filmamos ese día</small></dt><dd>$60.000</dd></div>
+          <div><dt>Video de lanzamiento o campaña</dt><dd>desde $350.000</dd></div>
+        </dl>
+      </div>
+      <div class="grupo">
+        <h4>Foto</h4>
+        <dl>
+          <div><dt>Producto en fondo blanco<small>3 fotos por producto: frente, costado y detalle</small></dt><dd>$45.000<small>por producto</small></dd></div>
+          <div><dt>Foto ambientada o en uso<small>El producto en una escena armada o en manos de alguien</small></dt><dd>$30.000<small>por foto</small></dd></div>
+          <div><dt>Jornada de fotos<small>Hasta 30 fotos editadas, para catálogos grandes</small></dt><dd>$200.000</dd></div>
+        </dl>
+      </div>
     </div>
     <p class="fine">La inversión en publicidad paga va aparte y la ponés vos, con el monto que elijas.</p>
   </div>
@@ -385,7 +411,7 @@
       <details><summary>¿Tengo que tener un local o un lugar lindo?</summary><p>No. Los productos los filmo y fotografío en mi estudio. La visita es para mostrar tu proceso y tu equipo, y se adapta a lo que haya.</p></details>
       <details><summary>¿Cómo te hago llegar los productos?</summary><p>Me los traés a Lanús o me los mandás. Te los devuelvo en 7 días.</p></details>
       <details><summary>¿Cuánto tarda el primer contenido?</summary><p>Entre 7 y 10 días desde la sesión. Las primeras publicaciones salen en la primera semana del plan.</p></details>
-      <details><summary>¿Hay un tiempo mínimo de contrato?</summary><p>Los planes mensuales son por un mínimo de 3 meses, porque las redes necesitan constancia para dar resultado. La sesión piloto y los trabajos sueltos no tienen mínimo.</p></details>
+      <details><summary>¿Hay un tiempo mínimo de contrato?</summary><p>No. Los planes son mes a mes: contratás un mes y, si te sirve, seguimos. Avisame antes de fin de mes si querés frenar.</p></details>
       <details><summary>¿Cómo se paga?</summary><p>Por mes adelantado, por transferencia. En los trabajos sueltos, la mitad al confirmar y la otra mitad a la entrega.</p></details>
       <details><summary>¿La publicidad paga está incluida?</summary><p>El armado y el seguimiento de los anuncios están en el plan Marca. Lo que se invierte en Meta lo pagás vos directamente.</p></details>
     </div>
