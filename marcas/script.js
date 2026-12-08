@@ -302,7 +302,7 @@
       if (p === "fotos") cycle(FOTOS);
       else if (p === "posts") cycle(POSTS);
       else fIn.innerHTML = `<video src="${R}reels/${p.split(":")[1]}.mp4" muted loop playsinline autoplay></video>`;
-      fL.textContent = `${$(".idx-n", row).textContent} / ${row.dataset.servicio}`;
+      fL.textContent = row.dataset.servicio;
       if (!fOn) { fx = tx = e.clientX; fy = ty = e.clientY; }
       fOn = true; flt.classList.toggle("on", !nearGo(row, e));
     });

@@ -125,7 +125,7 @@ h2{font-size:clamp(2.6rem,7vw,6rem);text-transform:uppercase}
 
 /* ============ ÍNDICE DE SERVICIOS ============ */
 .idx{border-top:1px solid var(--fg)}
-.idx-row{display:grid;grid-template-columns:70px 1.4fr 1fr auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);position:relative}
+.idx-row{display:grid;grid-template-columns:1.4fr 1fr auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);position:relative}
 .idx-n{font:500 .8rem var(--mono);color:var(--mut)}
 .idx-main h3{font-size:clamp(1.6rem,3.6vw,3.2rem);text-transform:uppercase;transition:transform .5s var(--ease),color .3s}
 .idx-main p{color:var(--mut);max-width:48ch;margin-top:10px;transition:transform .5s var(--ease)}
@@ -138,7 +138,7 @@ h2{font-size:clamp(2.6rem,7vw,6rem);text-transform:uppercase}
   .idx-row:hover .idx-main h3{transform:translateX(24px);color:var(--rec)}
   .idx-row:hover .idx-main p{transform:translateX(24px)}
 }
-@media(max-width:900px){.idx-row{grid-template-columns:44px 1fr;row-gap:14px}.idx-tags,.idx-go{grid-column:2}}
+@media(max-width:900px){.idx-row{grid-template-columns:1fr;row-gap:14px}}
 
 .float{position:fixed;left:0;top:0;z-index:40;width:220px;aspect-ratio:4/5;pointer-events:none;opacity:0;transform:translate3d(-999px,0,0);transition:opacity .3s}
 .float.on{opacity:1}
