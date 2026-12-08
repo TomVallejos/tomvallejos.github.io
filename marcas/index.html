@@ -1,539 +1,387 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="lightbox">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Tom's · Contenido y videos para marcas</title>
-<meta name="description" content="Reels publicitarios, fotos de producto y manejo de redes para marcas y emprendimientos, con mirada de cine. Estudio en Lanús, zona sur.">
+<meta name="description" content="Fotografía de producto, video comercial, stop motion y reels para marcas y emprendimientos. Estudio en Lanús, zona sur.">
 <meta property="og:url" content="https://tomvallejos.github.io/marcas/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tom's · Contenido y videos para marcas">
-<meta property="og:description" content="Tu producto, filmado para que venda. Reels, fotos de producto y redes desde Lanús.">
+<meta property="og:description" content="Tu producto, filmado para que venda. Fotos de producto, video, stop motion y reels desde Lanús.">
 <meta property="og:image" content="https://tomvallejos.github.io/media/toms/icono.jpg">
-<meta name="theme-color" content="#0e0b09">
+<meta name="theme-color" content="#F4F2ED">
 <link rel="icon" href="../media/toms/icono.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="../media/toms/icono.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<style>
-  /* Idea: la página es una sala de montaje. Monitor con el reel y su timecode arriba,
-     una línea de tiempo abajo que funciona de menú, escenas con claqueta,
-     tiras de película para los trabajos, entradas de cine para los precios y créditos finales. */
-  :root{
-    --bg:#0e0b09; --bg2:#17120e; --panel:#1d1712; --line:#342a20;
-    --txt:#fff1d6; --mut:#bfae92; --acc:#ff7a1a; --glow:#ffb347; --paper:#fff1d6; --ink:#1b120a;
-    --tit:'Anton',Impact,sans-serif; --sans:'Montserrat',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
-    --tl:74px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-  html{scroll-behavior:smooth;scroll-padding-top:20px}
-  body{background:var(--bg);color:var(--txt);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(var(--tl) + env(safe-area-inset-bottom))}
-  a{color:inherit;text-decoration:none}
-  img,video{display:block;max-width:100%}
-  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  .wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-  h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1;text-transform:uppercase;text-wrap:balance}
-  h2{font-size:clamp(2.4rem,6vw,4.2rem)}
-  .sub{color:var(--mut);max-width:56ch;margin-top:16px;font-size:1.05rem}
-  :focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-  .tc{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.02em}
-
-  /* claqueta de cada escena */
-  .slate{display:inline-grid;grid-template-columns:auto auto;margin-bottom:22px;font-family:var(--mono);font-size:.78rem;font-weight:600;border:1.5px solid var(--txt);border-radius:4px;overflow:hidden;transform:rotate(-1.5deg)}
-  .slate::before{content:"";grid-column:1/-1;height:16px;background:repeating-linear-gradient(-45deg,var(--txt) 0 12px,var(--bg) 12px 24px)}
-  .slate span{padding:6px 12px}
-  .slate span+span{border-left:1.5px solid var(--txt);color:var(--acc)}
-  section{padding:96px 0;position:relative}
-
-  /* portada: monitor */
-  header{padding:28px 0 90px;position:relative;overflow:hidden}
-  header::before{content:"";position:absolute;width:760px;height:760px;right:-180px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.2),transparent 65%);pointer-events:none}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px}
-  .top img{height:64px;width:auto}
-  .top .tc{font-size:.8rem;color:var(--mut);display:flex;align-items:center;gap:8px}
-  .top .tc i{width:9px;height:9px;border-radius:50%;background:#ff3b2f;box-shadow:0 0 10px #ff3b2f;animation:blink 1.4s infinite}
-  @keyframes blink{50%{opacity:.25}}
-  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
-  h1{font-size:clamp(3.2rem,8.6vw,6.6rem);line-height:.92}
-  h1 em{font-style:normal;color:var(--acc);text-shadow:0 0 30px rgba(255,122,26,.55)}
-  .hero .sub{font-size:1.15rem}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 26px;border-radius:999px;font-weight:700;font-size:.95rem;border:1.5px solid var(--line);transition:.2s;white-space:nowrap}
-  .btn.pri{background:var(--acc);border-color:var(--acc);color:#140b04;box-shadow:0 0 24px rgba(255,122,26,.35)}
-  .btn.pri:hover{box-shadow:0 0 36px rgba(255,122,26,.65)}
-  .btn:not(.pri):hover{border-color:var(--txt)}
-  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-
-  .monitor{justify-self:center;width:min(330px,84vw);background:#0a0807;border:1.5px solid var(--line);border-radius:14px;padding:10px 10px 12px;box-shadow:0 0 0 6px #120d0a,0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,122,26,.18)}
-  .mon-bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.7rem;color:var(--mut);padding:0 4px 8px}
-  .mon-bar b{color:var(--acc);font-weight:600}
-  .screen{position:relative;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#000}
-  .screen video{width:100%;height:100%;object-fit:cover}
-  .screen::after{content:"";position:absolute;inset:8%;border:1px dashed rgba(255,241,214,.22);pointer-events:none}
-  .mon-tc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px 0}
-  .mon-tc .tc{font-size:1.15rem;color:var(--txt)}
-  .sound{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.82rem;border:1.5px solid var(--glow);border-radius:999px;padding:8px 14px;min-height:40px;color:var(--glow)}
-  .sound[aria-pressed=true]{background:var(--glow);color:#140b04}
-  .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
-  .eq i{width:3px;height:30%;background:currentColor;border-radius:1px}
-  .sound[aria-pressed=true] .eq i{animation:eq .9s infinite ease-in-out}
-  .eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
-  @keyframes eq{0%,100%{height:25%}50%{height:100%}}
-  .hint{font-size:.8rem;color:var(--mut);text-align:center;margin-top:10px}
-  @media(max-width:840px){.hero{grid-template-columns:1fr;gap:48px}}
-
-  /* servicios como clips de un proyecto */
-  .bin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
-  @media(max-width:840px){.bin{grid-template-columns:1fr}}
-  .clip{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid}
-  .clip .thumb{height:120px;position:relative;background-size:cover;background-position:center}
-  .clip .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--panel),transparent 70%)}
-  .clip .file{position:absolute;left:14px;bottom:10px;z-index:1;font-family:var(--mono);font-size:.74rem;color:var(--glow)}
-  .clip .body{padding:6px 22px 24px;display:grid;gap:10px}
-  .clip h3{font-size:1.6rem}
-  .clip p{color:var(--mut)}
-  .clip ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-  .clip li{font-size:.8rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-  .c1 .thumb{background-color:#3a2414}.c2 .thumb{background-color:#f4f1ea}.c3 .thumb{background-color:#2a1c12}
-
-  /* tiras de película */
-  .caso-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
-  @media(max-width:840px){.caso-head{grid-template-columns:1fr}}
-  .hice{display:flex;flex-wrap:wrap;gap:8px}
-  .hice span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.84rem;font-weight:600}
-  .strip{margin-top:44px;background:#050403;padding:26px 0;position:relative;transform:rotate(-1deg);border-block:1px solid #000}
-  .strip.b{transform:rotate(.8deg);margin-top:30px}
-  .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle at 50% 50%,var(--bg) 0 4px,transparent 4.5px) 0 0/22px 12px repeat-x}
-  .strip::before{top:7px}.strip::after{bottom:7px}
-  .reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(20px,calc((100vw - 1160px)/2 + 20px));scrollbar-width:none}
-  .reel::-webkit-scrollbar{display:none}
-  .frame{flex:none;scroll-snap-align:center;border-radius:4px;overflow:hidden;position:relative;background:#1a1410}
-  .frame.v{width:clamp(150px,22vw,210px);aspect-ratio:9/16;cursor:pointer;text-align:left}
-  .frame.f{width:clamp(150px,20vw,200px);aspect-ratio:1;background:#fff}
-  .frame img,.frame video{width:100%;height:100%;object-fit:cover}
-  .frame .lbl{position:absolute;left:10px;right:10px;bottom:10px;font-weight:700;font-size:.78rem;line-height:1.25;text-shadow:0 1px 6px #000}
-  .frame .n{position:absolute;left:8px;top:8px;font-family:var(--mono);font-size:.68rem;color:var(--glow);text-shadow:0 1px 4px #000}
-  .frame .play{position:absolute;inset:0;margin:auto;width:50px;height:50px;border-radius:50%;background:rgba(14,11,9,.6);border:2px solid var(--txt);display:grid;place-items:center}
-  .frame .play::after{content:"";border-left:14px solid var(--txt);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
-  .frame.on .play,.frame.on .lbl,.frame.on .n{display:none}
-  .strip-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;color:var(--mut);font-size:.85rem}
-  .arrows{display:flex;gap:8px}
-  .arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);font-size:1.1rem}
-  .arrows button:hover{border-color:var(--txt)}
-
-  /* plan de rodaje */
-  .callsheet{margin-top:44px;border:1.5px solid var(--txt);border-radius:6px;overflow:hidden}
-  .row{display:grid;grid-template-columns:150px 1fr 220px;border-top:1px solid var(--line)}
-  .row:first-child{border-top:0}
-  .row>*{padding:20px 22px}
-  .row .tc{color:var(--acc);font-size:.85rem;border-right:1px solid var(--line)}
-  .row h3{font-size:1.45rem;margin-bottom:6px}
-  .row p{color:var(--mut);font-size:.95rem}
-  .row .where{border-left:1px solid var(--line);font-size:.88rem;font-weight:600;display:flex;align-items:center;gap:10px}
-  .row .where svg{flex:none;width:22px;height:22px;color:var(--glow)}
-  .row.head{background:var(--txt);color:var(--ink);font-family:var(--mono);font-size:.74rem;font-weight:600}
-  .row.head>*{padding:10px 22px;border-color:rgba(27,18,10,.25)}
-  @media(max-width:760px){
-    .row{grid-template-columns:1fr}
-    .row .tc,.row .where{border:0}
-    .row .tc{padding-bottom:0}.row .where{padding-top:0}
-    .row.head{display:none}
-  }
-
-  /* entradas de cine */
-  .tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px;align-items:stretch}
-  @media(max-width:900px){.tickets{grid-template-columns:1fr;max-width:460px}}
-  .ticket{background:var(--paper);color:var(--ink);border-radius:14px;display:grid;grid-template-rows:auto 1fr;position:relative;
-    -webkit-mask:radial-gradient(circle 13px at 0 118px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 118px,#0000 98%,#000) right/51% 100% no-repeat;
-            mask:radial-gradient(circle 13px at 0 118px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 118px,#0000 98%,#000) right/51% 100% no-repeat}
-  .ticket .stub{height:118px;padding:20px 24px;border-bottom:2px dashed rgba(27,18,10,.3);display:flex;flex-direction:column;justify-content:space-between}
-  .ticket .adm{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;font-weight:600;color:#7a5a3a}
-  .ticket h3{font-size:2rem}
-  .ticket .main{padding:20px 24px 26px;display:grid;gap:14px;align-content:start}
-  .ticket .para{font-size:.9rem;color:#5c4630}
-  .ticket .monto{font-family:var(--tit);font-size:2.6rem;line-height:1;white-space:nowrap}
-  .ticket .monto small{font:600 .85rem var(--sans);color:#7a5a3a}
-  .ticket ul{list-style:none;display:grid;gap:7px;font-size:.92rem;font-weight:500}
-  .ticket li::before{content:"✓ ";color:var(--acc);font-weight:800}
-  .ticket.star{background:var(--acc);color:#140b04}
-  .ticket.star .adm,.ticket.star .para,.ticket.star .monto small{color:#4a2408}
-  .ticket.star li::before{color:#140b04}
-  .ticket.star .stub{border-color:rgba(20,11,4,.35)}
-  .premiere{margin-top:34px;border:1.5px dashed var(--glow);border-radius:16px;padding:26px 28px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:rgba(255,179,71,.06)}
-  .premiere .badge{font-family:var(--tit);font-size:1.1rem;text-transform:uppercase;color:#140b04;background:var(--glow);padding:10px 14px;border-radius:8px;transform:rotate(-4deg);text-align:center;line-height:1.05}
-  .premiere h3{font-size:1.8rem}
-  .premiere p{color:var(--mut);font-size:.95rem;margin-top:4px}
-  .premiere .monto{font-family:var(--tit);font-size:2.4rem;white-space:nowrap;color:var(--glow)}
-  @media(max-width:760px){.premiere{grid-template-columns:1fr;gap:14px}.premiere .badge{justify-self:start}}
-  .pieza{margin-top:64px}
-  .pieza h3{font-size:clamp(1.8rem,4vw,2.6rem)}
-  .pieza p{color:var(--mut);margin-top:8px}
-  .carta{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  @media(max-width:840px){.carta{grid-template-columns:1fr}}
-  .grupo{border:1.5px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--panel)}
-  .grupo h4{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--acc);text-transform:uppercase;margin-bottom:6px}
-  .grupo dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
-  .grupo dl>div:last-child{border-bottom:0;padding-bottom:0}
-  .grupo dt{font-weight:700}
-  .grupo dt small{display:block;font-weight:500;font-size:.85rem;color:var(--mut);margin-top:2px}
-  .grupo dd{font-family:var(--tit);font-size:1.5rem;white-space:nowrap;text-align:right;line-height:1.1}
-  .grupo dd small{display:block;font:600 .72rem var(--sans);color:var(--mut)}
-  .fine{font-size:.85rem;color:var(--mut);margin-top:18px}
-
-  /* preguntas como subtítulos */
-  .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
-  @media(max-width:840px){.faq{grid-template-columns:1fr;gap:30px}}
-  .lugar{margin-top:22px;display:grid;gap:12px}
-  .lugar div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-  .lugar b{display:block;font-size:.95rem}
-  .lugar span{font-size:.9rem;color:var(--mut)}
-  details{border-bottom:1px solid var(--line);padding:18px 0}
-  summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--acc);font-size:1.4rem;line-height:1}
-  details[open] summary::after{content:"–"}
-  details p{margin-top:12px;max-width:60ch;background:rgba(0,0,0,.55);padding:10px 14px;border-radius:6px;font-weight:500;color:#fff8e8}
-
-  /* créditos */
-  .credits{text-align:center;padding:120px 0 110px;background:radial-gradient(ellipse at center,rgba(255,122,26,.13),transparent 65%)}
-  .credits .fin{font-family:var(--tit);font-size:clamp(4rem,14vw,9rem);line-height:.9;color:var(--acc);text-shadow:0 0 40px rgba(255,122,26,.45)}
-  .credits .sub{margin:14px auto 0}
-  .roll{display:grid;gap:10px;margin:46px auto 0;max-width:520px;font-size:.98rem}
-  .roll div{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:baseline}
-  .roll dt{text-align:right;color:var(--mut);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
-  .roll dd{text-align:left;font-weight:700}
-  .roll i{width:22px;height:1px;background:var(--line);align-self:center}
-  .roll .you dd{color:var(--acc)}
-  .credits .btns{justify-content:center;margin-top:44px}
-  .datos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:28px;color:var(--mut);font-size:.9rem}
-  .datos b{color:var(--txt);font-weight:600}
-  footer{border-top:1px solid var(--line);padding:26px 0;font-size:.85rem;color:var(--mut)}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{text-decoration:underline;text-underline-offset:3px}
-
-  /* línea de tiempo = menú */
-  .timeline{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,8,7,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;gap:12px;align-items:center}
-  .tracks{flex:1;position:relative;display:grid;gap:4px}
-  .v1{display:flex;gap:3px}
-  .v1 a{flex:1;height:30px;border-radius:4px;background:#3a2414;border:1px solid #5a3a1e;display:flex;align-items:center;padding:0 8px;font-size:.72rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .2s}
-  .v1 a:hover{background:#4a2e18}
-  .v1 a.on{background:var(--acc);border-color:var(--acc);color:#140b04}
-  .a1{height:16px;border-radius:3px;background:#12201a;overflow:hidden}
-  .a1 svg{width:100%;height:100%;display:block}
-  .playhead{position:absolute;top:-6px;bottom:-4px;width:2px;background:var(--glow);box-shadow:0 0 8px var(--glow);left:0;pointer-events:none}
-  .playhead::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top:8px solid var(--glow)}
-  .tl-tc{font-family:var(--mono);font-size:.72rem;color:var(--mut);width:84px;flex:none}
-  .tl-wa{flex:none;display:flex;align-items:center;gap:8px;height:50px;padding:0 18px;border-radius:999px;background:var(--acc);color:#140b04;font-weight:800;font-size:.9rem;box-shadow:0 0 20px rgba(255,122,26,.45)}
-  .tl-wa svg{width:22px;height:22px}
-  @media(max-width:700px){.tl-tc{display:none}.v1 a{font-size:.62rem;padding:0 2px;justify-content:center;text-overflow:clip}.v1 .opt{display:none}.tl-wa span{display:none}.tl-wa{width:50px;padding:0;justify-content:center}.timeline{gap:8px}}
-  @media(max-width:480px){.top .zs{display:none}}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* tema guardado, antes de pintar para que no parpadee */
+  try { const t = localStorage.getItem("toms-tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <div class="top">
-      <img src="../media/toms/logo.png" alt="Tom's Producciones" width="64" height="64">
-      <span class="tc"><i></i>Estudio en Lanús<span class="zs"> · zona sur</span></span>
-    </div>
-    <div class="hero">
-      <div>
-        <h1>Tu producto, filmado para que <em>venda</em></h1>
-        <p class="sub">Reels publicitarios, fotos de producto y redes para marcas y emprendimientos. Escribo, filmo, grabo el sonido, edito y publico: todo en un mismo lugar.</p>
-        <div class="btns">
-          <a class="btn pri" href="https://wa.me/5491131100794" target="_blank" rel="noopener">Escribime por WhatsApp</a>
-          <a class="btn" href="#trabajos">Ver trabajos</a>
-        </div>
-      </div>
-      <figure class="monitor">
-        <div class="mon-bar"><span>PROGRAMA · Kurimi</span><b>9:16</b></div>
-        <div class="screen">
-          <video id="heroV" src="../media/kurimi/reels/cocodrilo.mp4" poster="../media/kurimi/reels/cocodrilo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Reel para Juegos Kurimi: Cocodrilo Valentín"></video>
-        </div>
-        <div class="mon-tc">
-          <span class="tc" id="heroTC">00:00:00:00</span>
-          <button class="sound" id="sound" aria-pressed="false"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="soundTxt">Con sonido</span></button>
-        </div>
-        <figcaption class="hint">Mismo video. Activá el sonido y escuchá la diferencia.</figcaption>
-      </figure>
-    </div>
-  </div>
+<a class="skip" href="#servicios">Saltar al contenido</a>
+
+<!-- ============ BARRA SUPERIOR ============ -->
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Tom's, inicio">TOM'S<span>PRODUCCIONES</span></a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#servicios">Servicios</a>
+    <a href="#trabajos">Trabajos</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#paquetes">Precios</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="theme" id="theme" role="switch" aria-checked="false" aria-label="Modo oscuro (Darkroom)">
+    <span class="t-l">LIGHTBOX</span><span class="t-knob" aria-hidden="true"></span><span class="t-d">DARKROOM</span>
+  </button>
 </header>
 
-<section id="servicios">
-  <div class="wrap">
-    <div class="slate"><span>ESCENA 1</span><span>Qué hago</span></div>
-    <h2>Tres cosas, bien hechas</h2>
-    <p class="sub">No tenés que coordinar un fotógrafo, un editor y un community manager por separado. Trabajo siempre en el mismo orden: primero el video, después la edición y al final la fotografía.</p>
-    <div class="bin">
-      <article class="clip c1">
-        <div class="thumb" style="background-image:url(../media/kurimi/reels/r02.jpg)"><span class="file">reel_producto.mp4 · 00:20</span></div>
-        <div class="body">
-          <h3>Reels publicitarios</h3>
-          <p>Videos verticales que frenan el scroll en el primer segundo y muestran tu producto en uso.</p>
-          <ul><li>Guion</li><li>Rodaje y stop motion</li><li>Sonido</li><li>Edición y color</li></ul>
-        </div>
-      </article>
-      <article class="clip c2">
-        <div class="thumb" style="background-image:url(../media/kurimi/fotos/min/03.jpg)"><span class="file">catalogo_01.jpg</span></div>
-        <div class="body">
-          <h3>Fotos de producto</h3>
-          <p>Para tu tienda online, Mercado Libre y redes: en fondo blanco o ambientadas.</p>
-          <ul><li>Fondo blanco</li><li>Ambientadas</li><li>Retoque</li><li>Cada tamaño</li></ul>
-        </div>
-      </article>
-      <article class="clip c3">
-        <div class="thumb" style="background-image:url(../media/kurimi/posts/02_1.jpg)"><span class="file">redes_mensual · 12 piezas</span></div>
-        <div class="body">
-          <h3>Redes completas</h3>
-          <p>Me ocupo de tu Instagram todos los meses, con una línea visual propia y publicaciones constantes.</p>
-          <ul><li>Línea visual</li><li>Posteos e historias</li><li>Textos</li><li>Métricas</li></ul>
-        </div>
-      </article>
-    </div>
+<!-- ============ HERO: VISOR DE CÁMARA ============ -->
+<section class="hero" id="top">
+  <div class="vf" aria-hidden="true">
+    <span class="vf-c tl"><i class="rec"></i>REC <b id="vfTC">00:00:00:00</b></span>
+    <span class="vf-c tr">LANÚS, AR · 34°42′S 58°23′W</span>
+    <!-- TODO: CONFIRMAR ESTADO DE AGENDA (ej. "AGENDA ABIERTA · ENERO 2027") -->
+    <span class="vf-c bl"><i class="dot"></i>AGENDA ABIERTA · PILOTO: 3 CUPOS</span>
+    <span class="vf-c br">BS AS <b id="clock">--:--</b></span>
   </div>
-</section>
 
-<section id="trabajos">
-  <div class="wrap caso-head">
-    <div>
-      <div class="slate"><span>ESCENA 2</span><span>Caso de cliente</span></div>
-      <h2>Juegos Kurimi</h2>
-      <p class="sub">Marca argentina de juguetes didácticos de madera y cartón. Llevo su Instagram completo: armé la línea visual, escribo y filmo los reels, saco las fotos de producto y diseño cada posteo e historia.</p>
-    </div>
-    <div class="hice"><span>Guiones de reels</span><span>Stop motion</span><span>Edición y sonido</span><span>Fotos de producto</span><span>Posteos y carruseles</span><span>Historias diarias</span><span>Calendario</span></div>
-  </div>
-  <!-- Cuando Kurimi mande su opinión por escrito, va acá como cita, con su nombre. -->
-  <div class="strip"><div class="reel" id="reels"></div></div>
-  <div class="strip b"><div class="reel" id="fotos"></div></div>
-  <div class="wrap strip-nav">
-    <span>Tocá un reel para verlo con sonido. Deslizá para ver más.</span>
-    <span class="arrows"><button data-dir="-1" aria-label="Anteriores">←</button><button data-dir="1" aria-label="Siguientes">→</button></span>
-  </div>
-</section>
+  <h1 class="display">
+    <span class="ln">Tu producto,</span>
+    <span class="ln">filmado para</span>
+    <span class="ln">que <em>venda.</em></span>
+  </h1>
 
-<section id="como">
-  <div class="wrap">
-    <div class="slate"><span>ESCENA 3</span><span>Plan de rodaje</span></div>
-    <h2>Cómo trabajamos</h2>
-    <div class="callsheet">
-      <div class="row head"><span>CUÁNDO</span><span>QUÉ PASA</span><span>DÓNDE</span></div>
-      <div class="row"><span class="tc">Día 1</span><div><h3>Charla</h3><p>Me contás qué vendés y dónde. Te paso 3 ideas de contenido para tu marca, sin cargo.</p></div>
-        <span class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Por WhatsApp o videollamada</span></div>
-      <div class="row"><span class="tc">Semana 1</span><div><h3>Estudio</h3><p>Me traés o me mandás los productos. Los filmo y los fotografío en mi estudio, y te los devuelvo en 7 días.</p></div>
-        <span class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg>Mi estudio en Lanús</span></div>
-      <div class="row"><span class="tc">1 vez por mes</span><div><h3>Visita</h3><p>Voy a tu local, taller o depósito a filmar el proceso, el equipo y lo que pasa detrás de cada producto.</p></div>
-        <span class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Tu lugar, en zona sur o CABA</span></div>
-      <div class="row"><span class="tc">Semana 2</span><div><h3>Edición</h3><p>Edito los reels, las fotos y los posteos. Antes de publicar ves todo y me pedís cambios.</p></div>
-        <span class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/></svg>Te mando todo para aprobar</span></div>
-      <div class="row"><span class="tc">Todo el mes</span><div><h3>Estreno</h3><p>Programo las publicaciones y a fin de mes te paso qué funcionó mejor para ajustar el siguiente.</p></div>
-        <span class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Tu Instagram</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="precios">
-  <div class="wrap">
-    <div class="slate"><span>ESCENA 4</span><span>Entradas</span></div>
-    <h2>Elegí tu función</h2>
-    <p class="sub">Planes por mes, con precios de diciembre de 2026. La visita mensual a tu lugar está incluida en los tres.</p>
-    <div class="tickets">
-      <article class="ticket">
-        <div class="stub"><div class="adm"><span>ADMITE 1 MARCA</span><span>MENSUAL</span></div><h3>Arranque</h3></div>
-        <div class="main">
-          <p class="para">Para empezar a publicar con fotos y videos propios.</p>
-          <div class="monto">$280.000 <small>/ mes</small></div>
-          <ul><li>Instagram</li><li>1 sesión de producto (hasta 15 fotos)</li><li>8 publicaciones, 4 de ellas reels</li><li>Textos, calendario y programación</li></ul>
-        </div>
-      </article>
-      <article class="ticket star">
-        <div class="stub"><div class="adm"><span>ADMITE 1 MARCA</span><span>RECOMENDADO</span></div><h3>Crecimiento</h3></div>
-        <div class="main">
-          <p class="para">Para marcas que quieren estar presentes todas las semanas.</p>
-          <div class="monto">$450.000 <small>/ mes</small></div>
-          <ul><li>Instagram y TikTok</li><li>1 sesión de foto y video</li><li>12 publicaciones, 8 de ellas reels</li><li>Historias 3 veces por semana</li><li>Respuesta a comentarios y mensajes</li><li>Informe mensual de resultados</li></ul>
-        </div>
-      </article>
-      <article class="ticket">
-        <div class="stub"><div class="adm"><span>ADMITE 1 MARCA</span><span>MENSUAL</span></div><h3>Marca</h3></div>
-        <div class="main">
-          <p class="para">Para lanzar productos y salir con publicidad paga.</p>
-          <div class="monto">$700.000 <small>/ mes</small></div>
-          <ul><li>Todo lo de Crecimiento</li><li>Video publicitario cada 3 meses</li><li>Armado y seguimiento de anuncios en Meta</li><li>Reunión mensual de estrategia</li></ul>
-        </div>
-      </article>
-    </div>
-    <div class="premiere">
-      <span class="badge">Pre<br>estreno</span>
-      <div><h3>Sesión piloto</h3><p>Una jornada corta en el estudio, 4 reels y 10 fotos. Para probar antes de elegir un plan. Solo para las primeras 3 marcas.</p></div>
-      <span class="monto">$150.000</span>
-    </div>
-    <div class="pieza">
-      <h3>Sin plan: por pieza</h3>
-      <p>Para cuando necesitás algo puntual. Me llamás, lo hacemos y listo.</p>
-    </div>
-    <div class="carta">
-      <div class="grupo">
-        <h4>Video</h4>
-        <dl>
-          <div><dt>Reel de producto<small>Filmado en mi estudio, con guion, edición y sonido</small></dt><dd>$80.000</dd></div>
-          <div><dt>Reel en tu lugar<small>Voy a tu local, taller o evento y filmo el proceso, el equipo o lo que pase ahí. Incluye la visita</small></dt><dd>$120.000</dd></div>
-          <div><dt>Reel extra de la misma visita<small>Otro reel con lo que filmamos ese día</small></dt><dd>$60.000</dd></div>
-          <div><dt>Video de lanzamiento o campaña</dt><dd>desde $350.000</dd></div>
-        </dl>
-      </div>
-      <div class="grupo">
-        <h4>Foto</h4>
-        <dl>
-          <div><dt>Producto en fondo blanco<small>3 fotos por producto: frente, costado y detalle</small></dt><dd>$45.000<small>por producto</small></dd></div>
-          <div><dt>Foto ambientada o en uso<small>El producto en una escena armada o en manos de alguien</small></dt><dd>$30.000<small>por foto</small></dd></div>
-          <div><dt>Jornada de fotos<small>Hasta 30 fotos editadas, para catálogos grandes</small></dt><dd>$200.000</dd></div>
-        </dl>
+  <div class="hero-grid">
+    <div class="hero-txt">
+      <p class="lead">Fotos de producto, video comercial, stop motion y reels para marcas y emprendimientos. Escribo, filmo, grabo el sonido, edito y publico: todo en un mismo lugar.</p>
+      <div class="ctas">
+        <a class="btn pri magnetic" href="#contacto">Pedir 3 ideas sin cargo <span aria-hidden="true">→</span></a>
+        <a class="btn magnetic" href="#trabajos">Ver trabajos</a>
       </div>
     </div>
-    <p class="fine">La inversión en publicidad paga va aparte y la ponés vos, con el monto que elijas.</p>
-  </div>
-</section>
-
-<section id="preguntas">
-  <div class="wrap faq">
-    <div>
-      <div class="slate"><span>ESCENA 5</span><span>Preguntas</span></div>
-      <h2>Lo que siempre me preguntan</h2>
-      <div class="lugar">
-        <div><b>Estudio en Lanús</b><span>Para filmar y fotografiar productos.</span></div>
-        <div><b>Visitas en zona sur y CABA</b><span>Lanús, Escalada, Banfield, Lomas, Avellaneda, Quilmes y alrededores.</span></div>
-      </div>
-    </div>
-    <div>
-      <details><summary>¿Tengo que tener un local o un lugar lindo?</summary><p>No. Los productos los filmo y fotografío en mi estudio. La visita es para mostrar tu proceso y tu equipo, y se adapta a lo que haya.</p></details>
-      <details><summary>¿Cómo te hago llegar los productos?</summary><p>Me los traés a Lanús o me los mandás. Te los devuelvo en 7 días.</p></details>
-      <details><summary>¿Cuánto tarda el primer contenido?</summary><p>Entre 7 y 10 días desde la sesión. Las primeras publicaciones salen en la primera semana del plan.</p></details>
-      <details><summary>¿Hay un tiempo mínimo de contrato?</summary><p>No. Los planes son mes a mes: contratás un mes y, si te sirve, seguimos. Avisame antes de fin de mes si querés frenar.</p></details>
-      <details><summary>¿Cómo se paga?</summary><p>Por mes adelantado, por transferencia. En los trabajos sueltos, la mitad al confirmar y la otra mitad a la entrega.</p></details>
-      <details><summary>¿La publicidad paga está incluida?</summary><p>El armado y el seguimiento de los anuncios están en el plan Marca. Lo que se invierte en Meta lo pagás vos directamente.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="credits" id="contacto">
-  <div class="wrap">
-    <p class="fin">¿Rodamos?</p>
-    <p class="sub">Contame qué vendés y te paso 3 ideas de contenido para tu marca, sin cargo.</p>
-    <dl class="roll">
-      <div><dt>Guion</dt><i></i><dd>Tomás Vallejos</dd></div>
-      <div><dt>Cámara y foto</dt><i></i><dd>Tomás Vallejos</dd></div>
-      <div><dt>Sonido</dt><i></i><dd>Tomás Vallejos</dd></div>
-      <div><dt>Montaje</dt><i></i><dd>Tomás Vallejos</dd></div>
-      <div class="you"><dt>Protagonista</dt><i></i><dd>Tu producto</dd></div>
+    <dl class="hero-meta">
+      <div><dt>Cliente actual</dt><dd>Juegos Kurimi</dd></div>
+      <div><dt>Formatos</dt><dd>9:16 · 1:1 · 4:5</dd></div>
+      <div><dt>Entrega</dt><dd>7 a 10 días</dd></div>
+      <div><dt>Estudio</dt><dd>Lanús, zona sur</dd></div>
     </dl>
-    <div class="btns"><a class="btn pri" href="https://wa.me/5491131100794" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
-    <div class="datos">
-      <span>WhatsApp <b>+54 9 11 3110-0794</b></span>
-      <span>Instagram <a href="https://www.instagram.com/bytomvallejos/" target="_blank" rel="noopener"><b>@bytomvallejos</b></a></span>
-      <span>Mail <b>contacto.tomasvallejos@gmail.com</b></span>
+
+    <figure class="player" id="player" data-cursor="play">
+      <div class="pl-top"><span>SHOWREEL · KURIMI</span><span id="plIdx">01/05</span></div>
+      <div class="pl-screen">
+        <video id="plV" muted playsinline preload="metadata" poster="../media/kurimi/reels/cocodrilo.jpg" aria-label="Showreel de reels para Juegos Kurimi"></video>
+        <button class="pl-big" id="plBig" aria-label="Reproducir"><span></span></button>
+      </div>
+      <div class="pl-seg" id="plSeg"></div>
+      <div class="pl-ctl">
+        <button id="plPlay" class="pl-b" aria-label="Pausar">❚❚</button>
+        <span class="pl-name" id="plName">Cocodrilo Valentín</span>
+        <span class="pl-tc" id="plTC">00:00</span>
+        <button id="plNext" class="pl-b" aria-label="Siguiente clip">→|</button>
+        <button id="plSnd" class="pl-b snd" aria-pressed="false">SONIDO OFF</button>
+      </div>
+      <figcaption class="pl-hint">Mismo video. Activá el sonido y escuchá la diferencia.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ÍNDICE DE SERVICIOS ============ -->
+<section class="sec" id="servicios">
+  <header class="sec-h">
+    <span class="tag">[ 01 ] — SERVICIOS</span>
+    <h2>Lo que hago<br>por tu marca</h2>
+    <p class="sec-p">No tenés que coordinar un fotógrafo, un editor y un community manager por separado. Trabajo siempre en el mismo orden: primero el video, después la edición y al final la fotografía.</p>
+  </header>
+
+  <ol class="idx" id="idx">
+    <li class="idx-row" data-prev="fotos" data-servicio="Fotos de producto">
+      <span class="idx-n">01</span>
+      <div class="idx-main">
+        <h3>Fotografía e-commerce &amp; catálogo</h3>
+        <p>Para tu tienda online, Mercado Libre y redes: en fondo blanco o ambientadas.</p>
+      </div>
+      <ul class="idx-tags"><li>Fondo blanco</li><li>Ambientadas</li><li>Retoque</li><li>Cada tamaño</li></ul>
+      <a class="idx-go" href="#contacto" data-pick="Por pieza: foto">Consultar →</a>
+    </li>
+    <li class="idx-row" data-prev="posts" data-servicio="Dirección de arte">
+      <span class="idx-n">02</span>
+      <div class="idx-main">
+        <h3>Estudio creativo &amp; dirección de arte</h3>
+        <p>Armo la línea visual de tu marca para que cada posteo, carrusel e historia se vea de la misma marca.</p>
+      </div>
+      <ul class="idx-tags"><li>Línea visual</li><li>Posteos y carruseles</li><li>Historias</li><li>Textos</li></ul>
+      <a class="idx-go" href="#contacto" data-pick="Plan Arranque">Consultar →</a>
+    </li>
+    <li class="idx-row" data-prev="video:r14" data-servicio="Video comercial">
+      <span class="idx-n">03</span>
+      <div class="idx-main">
+        <h3>Video comercial &amp; stop-motion</h3>
+        <p>Videos de producto con guion, rodaje, sonido y edición. Y stop motion para que el producto se mueva solo.</p>
+      </div>
+      <ul class="idx-tags"><li>Guion</li><li>Rodaje</li><li>Stop motion</li><li>Sonido</li><li>Edición y color</li></ul>
+      <a class="idx-go" href="#contacto" data-pick="Por pieza: video">Consultar →</a>
+    </li>
+    <li class="idx-row" data-prev="video:cocodrilo" data-servicio="Reels y redes">
+      <span class="idx-n">04</span>
+      <div class="idx-main">
+        <h3>Contenido vertical: reels &amp; ads</h3>
+        <p>Reels que frenan el scroll en el primer segundo. Y si querés, me ocupo de tu Instagram todo el mes y armo los anuncios en Meta.</p>
+      </div>
+      <ul class="idx-tags"><li>Reels</li><li>Redes mensual</li><li>Métricas</li><li>Anuncios en Meta</li></ul>
+      <a class="idx-go" href="#contacto" data-pick="Plan Crecimiento">Consultar →</a>
+    </li>
+  </ol>
+  <!-- ventana flotante que sigue al cursor -->
+  <div class="float" id="float" aria-hidden="true"><div class="float-in" id="floatIn"></div><span class="float-l" id="floatL"></span></div>
+</section>
+
+<!-- ============ MESA DE LUZ: CASO KURIMI ============ -->
+<section class="sec" id="trabajos">
+  <header class="sec-h split">
+    <div>
+      <span class="tag">[ 02 ] — CASO DE CLIENTE</span>
+      <h2>Juegos Kurimi</h2>
+    </div>
+    <div>
+      <p class="sec-p">Marca argentina de juguetes didácticos de madera y cartón. Llevo su Instagram completo: armé la línea visual, escribo y filmo los reels, saco las fotos de producto y diseño cada posteo e historia.</p>
+      <ul class="hice"><li>Guiones de reels</li><li>Stop motion</li><li>Edición y sonido</li><li>Fotos de producto</li><li>Posteos y carruseles</li><li>Historias diarias</li><li>Calendario</li></ul>
+    </div>
+  </header>
+  <!-- Cuando Kurimi mande su opinión por escrito, va acá como cita, con su nombre. -->
+
+  <div class="filters" role="toolbar" aria-label="Filtrar trabajos">
+    <button class="flt on" data-f="all" aria-pressed="true">Todos <sup id="cAll"></sup></button>
+    <button class="flt" data-f="foto" aria-pressed="false">Foto producto <sup id="cFoto"></sup></button>
+    <button class="flt" data-f="video" aria-pressed="false">Video &amp; reels <sup id="cVideo"></sup></button>
+    <button class="flt" data-f="stop" aria-pressed="false">Stop-motion <sup id="cStop"></sup></button>
+    <button class="flt" data-f="post" aria-pressed="false">Posteos <sup id="cPost"></sup></button>
+  </div>
+  <div class="table" id="table"></div>
+  <p class="table-hint">Pasá el mouse por un reel para verlo en movimiento. Tocá cualquier pieza para abrir la ficha.</p>
+</section>
+
+<!-- visor de caso a pantalla completa -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="m-media" id="mMedia"></div>
+  <aside class="m-info">
+    <div class="m-top"><span id="mIdx">01 / 28</span><button class="m-x" id="mClose" aria-label="Cerrar (Esc)">[ ESC ]</button></div>
+    <span class="tag" id="mKind"></span>
+    <h3 id="mTitle"></h3>
+    <dl class="m-dl" id="mDl"></dl>
+    <div class="m-nav">
+      <button id="mPrev" aria-label="Anterior">← Anterior</button>
+      <button id="mNext" aria-label="Siguiente">Siguiente →</button>
+    </div>
+    <a class="btn pri m-cta" href="#contacto" data-pick="Sesión piloto">Quiero algo así →</a>
+  </aside>
+</div>
+
+<!-- ============ COMPARADOR ============ -->
+<section class="sec" id="comparar">
+  <header class="sec-h split">
+    <div>
+      <span class="tag">[ 03 ] — SET / RESULTADO</span>
+      <h2>Del set<br>al catálogo</h2>
+    </div>
+    <p class="sec-p">Cada foto empieza en el set: luz, fondo y ángulo. Arrastrá la línea para ver de dónde sale la foto final y cómo queda después del retoque y el color.</p>
+  </header>
+  <!-- TODO: REEMPLAZAR ASSET — el lado "SET" es un esquema de luz dibujado sobre la misma foto apagada.
+       Cuando tengas una toma cruda real del set (misma posición de cámara), poné su ruta en <img class="cmp-raw"> y borrá el SVG .cmp-plan -->
+  <div class="cmp" id="cmp" data-cursor="drag" style="--p:50%">
+    <img class="cmp-fin" src="../media/kurimi/fotos/10.jpg" alt="Foto final del Anafe de Madera de Kurimi, en fondo blanco y con color corregido" width="1400" height="1050" loading="lazy">
+    <div class="cmp-before">
+      <img class="cmp-raw" src="../media/kurimi/fotos/10.jpg" alt="" width="1400" height="1050" loading="lazy">
+      <svg class="cmp-plan" viewBox="0 0 1400 1050" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="120" y="120" width="300" height="80" transform="rotate(-28 270 160)"/>
+          <path d="M330 230 L640 520" stroke-dasharray="10 10"/>
+          <rect x="1060" y="260" width="40" height="300"/>
+          <path d="M1060 410 L860 520" stroke-dasharray="10 10"/>
+          <path d="M520 900 h360 M700 900 v-120" />
+          <circle cx="700" cy="760" r="22"/>
+          <rect x="300" y="60" width="800" height="40" />
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="26" fill="currentColor" letter-spacing="1">
+          <text x="110" y="270">LUZ PRINCIPAL · SOFTBOX 45°</text>
+          <text x="1010" y="600">REBOTE BLANCO</text>
+          <text x="560" y="950">CÁMARA · TRÍPODE</text>
+          <text x="560" y="50">FONDO SIN FIN</text>
+        </g>
+      </svg>
+      <span class="cmp-l l">SET · ESQUEMA</span>
+    </div>
+    <span class="cmp-l r">RESULTADO FINAL</span>
+    <span class="cmp-h" aria-hidden="true"><i>⟷</i></span>
+    <input class="cmp-in" id="cmpIn" type="range" min="0" max="100" value="50" aria-label="Comparar set y resultado final">
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section class="sec" id="proceso">
+  <header class="sec-h">
+    <span class="tag">[ 04 ] — PLAN DE RODAJE</span>
+    <h2>Cómo trabajamos</h2>
+  </header>
+  <ol class="steps">
+    <li><span class="st-w">DÍA 1</span><div><h3>Charla</h3><p>Me contás qué vendés y dónde. Te paso 3 ideas de contenido para tu marca, sin cargo.</p></div><span class="st-d">Por WhatsApp o videollamada</span></li>
+    <li><span class="st-w">SEMANA 1</span><div><h3>Estudio</h3><p>Me traés o me mandás los productos. Los filmo y los fotografío en mi estudio, y te los devuelvo en 7 días.</p></div><span class="st-d">Mi estudio en Lanús</span></li>
+    <li><span class="st-w">1 VEZ POR MES</span><div><h3>Visita</h3><p>Voy a tu local, taller o depósito a filmar el proceso, el equipo y lo que pasa detrás de cada producto.</p></div><span class="st-d">Tu lugar, en zona sur o CABA</span></li>
+    <li><span class="st-w">SEMANA 2</span><div><h3>Edición</h3><p>Edito los reels, las fotos y los posteos. Antes de publicar ves todo y me pedís cambios.</p></div><span class="st-d">Te mando todo para aprobar</span></li>
+    <li><span class="st-w">TODO EL MES</span><div><h3>Estreno</h3><p>Programo las publicaciones y a fin de mes te paso qué funcionó mejor para ajustar el siguiente.</p></div><span class="st-d">Tu Instagram</span></li>
+  </ol>
+</section>
+
+<!-- ============ PAQUETES ============ -->
+<section class="sec" id="paquetes">
+  <header class="sec-h split">
+    <div>
+      <span class="tag">[ 05 ] — PAQUETES</span>
+      <h2>Elegí cómo<br>trabajamos</h2>
+    </div>
+    <p class="sec-p">Planes por mes, con precios de diciembre de 2026. La visita mensual a tu lugar está incluida en los tres.</p>
+  </header>
+
+  <div class="plans">
+    <article class="plan">
+      <span class="tag">PLAN · MENSUAL</span>
+      <h3>Arranque</h3>
+      <p class="plan-p">Para empezar a publicar con fotos y videos propios.</p>
+      <p class="price">$280.000<small>/ mes</small></p>
+      <ul><li>Instagram</li><li>1 sesión de producto (hasta 15 fotos)</li><li>8 publicaciones, 4 de ellas reels</li><li>Textos, calendario y programación</li></ul>
+      <a class="btn magnetic" href="#contacto" data-pick="Plan Arranque">Elegir Arranque →</a>
+    </article>
+    <article class="plan star">
+      <span class="tag"><i class="rec"></i>RECOMENDADO</span>
+      <h3>Crecimiento</h3>
+      <p class="plan-p">Para marcas que quieren estar presentes todas las semanas.</p>
+      <p class="price">$450.000<small>/ mes</small></p>
+      <ul><li>Instagram y TikTok</li><li>1 sesión de foto y video</li><li>12 publicaciones, 8 de ellas reels</li><li>Historias 3 veces por semana</li><li>Respuesta a comentarios y mensajes</li><li>Informe mensual de resultados</li></ul>
+      <a class="btn pri magnetic" href="#contacto" data-pick="Plan Crecimiento">Elegir Crecimiento →</a>
+    </article>
+    <article class="plan">
+      <span class="tag">PLAN · MENSUAL</span>
+      <h3>Marca</h3>
+      <p class="plan-p">Para lanzar productos y salir con publicidad paga.</p>
+      <p class="price">$700.000<small>/ mes</small></p>
+      <ul><li>Todo lo de Crecimiento</li><li>Video publicitario cada 3 meses</li><li>Armado y seguimiento de anuncios en Meta</li><li>Reunión mensual de estrategia</li></ul>
+      <a class="btn magnetic" href="#contacto" data-pick="Plan Marca">Elegir Marca →</a>
+    </article>
+  </div>
+
+  <div class="pilot">
+    <span class="tag"><i class="rec"></i>PREESTRENO</span>
+    <div><h3>Sesión piloto</h3><p>Una jornada corta en el estudio, 4 reels y 10 fotos. Para probar antes de elegir un plan. Solo para las primeras 3 marcas.</p></div>
+    <p class="price">$150.000</p>
+    <a class="btn pri magnetic" href="#contacto" data-pick="Sesión piloto">Reservar piloto →</a>
+  </div>
+
+  <div class="carta">
+    <div class="carta-h"><h3>Sin plan: por pieza</h3><p>Para cuando necesitás algo puntual. Me llamás, lo hacemos y listo.</p></div>
+    <div class="grupo">
+      <span class="tag">VIDEO</span>
+      <dl>
+        <div><dt>Reel de producto<small>Filmado en mi estudio, con guion, edición y sonido</small></dt><dd>$80.000</dd></div>
+        <div><dt>Reel en tu lugar<small>Voy a tu local, taller o evento y filmo el proceso, el equipo o lo que pase ahí. Incluye la visita</small></dt><dd>$120.000</dd></div>
+        <div><dt>Reel extra de la misma visita<small>Otro reel con lo que filmamos ese día</small></dt><dd>$60.000</dd></div>
+        <div><dt>Video de lanzamiento o campaña</dt><dd>desde $350.000</dd></div>
+      </dl>
+    </div>
+    <div class="grupo">
+      <span class="tag">FOTO</span>
+      <dl>
+        <div><dt>Producto en fondo blanco<small>3 fotos por producto: frente, costado y detalle</small></dt><dd>$45.000<small>por producto</small></dd></div>
+        <div><dt>Foto ambientada o en uso<small>El producto en una escena armada o en manos de alguien</small></dt><dd>$30.000<small>por foto</small></dd></div>
+        <div><dt>Jornada de fotos<small>Hasta 30 fotos editadas, para catálogos grandes</small></dt><dd>$200.000</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p class="fine">La inversión en publicidad paga va aparte y la ponés vos, con el monto que elijas.</p>
+</section>
+
+<!-- ============ DUDAS ============ -->
+<section class="sec faq" id="dudas">
+  <header class="sec-h">
+    <span class="tag">[ 06 ] — DUDAS</span>
+    <h2>Lo que siempre me preguntan</h2>
+    <dl class="lugar">
+      <div><dt>Estudio en Lanús</dt><dd>Para filmar y fotografiar productos.</dd></div>
+      <div><dt>Visitas en zona sur y CABA</dt><dd>Lanús, Escalada, Banfield, Lomas, Avellaneda, Quilmes y alrededores.</dd></div>
+    </dl>
+  </header>
+  <div class="qa">
+    <details><summary>¿Tengo que tener un local o un lugar lindo?</summary><p>No. Los productos los filmo y fotografío en mi estudio. La visita es para mostrar tu proceso y tu equipo, y se adapta a lo que haya.</p></details>
+    <details><summary>¿Cómo te hago llegar los productos?</summary><p>Me los traés a Lanús o me los mandás. Te los devuelvo en 7 días.</p></details>
+    <details><summary>¿Cuánto tarda el primer contenido?</summary><p>Entre 7 y 10 días desde la sesión. Las primeras publicaciones salen en la primera semana del plan.</p></details>
+    <details><summary>¿Hay un tiempo mínimo de contrato?</summary><p>No. Los planes son mes a mes: contratás un mes y, si te sirve, seguimos. Avisame antes de fin de mes si querés frenar.</p></details>
+    <details><summary>¿Cómo se paga?</summary><p>Por mes adelantado, por transferencia. En los trabajos sueltos, la mitad al confirmar y la otra mitad a la entrega.</p></details>
+    <details><summary>¿La publicidad paga está incluida?</summary><p>El armado y el seguimiento de los anuncios están en el plan Marca. Lo que se invierte en Meta lo pagás vos directamente.</p></details>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="sec contact" id="contacto">
+  <span class="tag">[ 07 ] — CONTACTO</span>
+  <p class="fin">¿Rodamos?</p>
+  <p class="sec-p">Contame qué vendés y te paso 3 ideas de contenido para tu marca, sin cargo.</p>
+
+  <div class="c-grid">
+    <form class="c-form" id="cForm" novalidate>
+      <fieldset class="c-pick">
+        <legend class="tag">¿Qué te interesa?</legend>
+        <div class="chips" id="chips">
+          <label><input type="radio" name="servicio" value="Sesión piloto" checked><span>Sesión piloto</span></label>
+          <label><input type="radio" name="servicio" value="Plan Arranque"><span>Plan Arranque</span></label>
+          <label><input type="radio" name="servicio" value="Plan Crecimiento"><span>Plan Crecimiento</span></label>
+          <label><input type="radio" name="servicio" value="Plan Marca"><span>Plan Marca</span></label>
+          <label><input type="radio" name="servicio" value="Por pieza: video"><span>Por pieza: video</span></label>
+          <label><input type="radio" name="servicio" value="Por pieza: foto"><span>Por pieza: foto</span></label>
+          <label><input type="radio" name="servicio" value="Otra cosa"><span>Otra cosa</span></label>
+        </div>
+      </fieldset>
+      <div class="c-fields">
+        <label><span class="tag">Tu nombre</span><input name="nombre" autocomplete="name"></label>
+        <label><span class="tag">Tu marca</span><input name="marca" autocomplete="organization"></label>
+        <label class="wide"><span class="tag">¿Qué vendés? (opcional)</span><textarea name="msg" rows="3"></textarea></label>
+      </div>
+      <button class="btn pri big magnetic" type="submit">Enviar por WhatsApp →</button>
+      <p class="c-note">Se abre WhatsApp con el mensaje ya escrito. Lo revisás y lo mandás vos.</p>
+    </form>
+
+    <div class="c-side">
+      <dl class="c-data">
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5491131100794" target="_blank" rel="noopener">+54 9 11 3110-0794</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/bytomvallejos/" target="_blank" rel="noopener">@bytomvallejos</a></dd></div>
+        <div><dt>Mail</dt><dd><span id="mail">contacto.tomasvallejos@gmail.com</span> <button class="copy" id="copy" type="button">[ COPIAR ]</button></dd></div>
+      </dl>
+      <dl class="roll">
+        <div><dt>Guion</dt><dd>Tomás Vallejos</dd></div>
+        <div><dt>Cámara y foto</dt><dd>Tomás Vallejos</dd></div>
+        <div><dt>Sonido</dt><dd>Tomás Vallejos</dd></div>
+        <div><dt>Montaje</dt><dd>Tomás Vallejos</dd></div>
+        <div class="you"><dt>Protagonista</dt><dd>Tu producto</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 · Tom's · Tomás Vallejos, realizador audiovisual</span>
-    <a href="../">Ver portfolio completo (cine, guiones y fotografía)</a>
-  </div>
+<footer class="foot">
+  <span>© 2026 · Tom's · Tomás Vallejos, realizador audiovisual</span>
+  <a href="../">Ver portfolio completo (cine, guiones y fotografía) →</a>
 </footer>
 
-<nav class="timeline" aria-label="Secciones">
-  <span class="tl-tc tc" id="tlTC">00:00:00:00</span>
-  <div class="tracks">
-    <div class="v1">
-      <a href="#servicios">Qué hago</a>
-      <a href="#trabajos">Kurimi</a>
-      <a href="#como">Cómo</a>
-      <a href="#precios">Precios</a>
-      <a href="#preguntas" class="opt">Dudas</a>
-      <a href="#contacto">Rodamos</a>
-    </div>
-    <div class="a1"><svg id="wave" preserveAspectRatio="none" aria-hidden="true"></svg></div>
-    <span class="playhead" id="ph"></span>
-  </div>
-  <a class="tl-wa" href="https://wa.me/5491131100794" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.6 2.7 2.7 0 0 0 .2-1.6c-.1-.1-.3-.2-.5-.3z"/></svg>
-    <span>Escribime</span>
-  </a>
-</nav>
+<a class="wa-fab" href="https://wa.me/5491131100794" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>
 
-<script>
-{
-  const R = "../media/kurimi/";
-  const tc = s => { const f = Math.floor((s % 1) * 25), t = Math.floor(s); const p = n => String(n).padStart(2, "0"); return `${p(Math.floor(t / 3600))}:${p(Math.floor(t / 60) % 60)}:${p(t % 60)}:${p(f)}`; };
+<!-- cursor (se oculta en pantallas táctiles) -->
+<div class="cur" id="cur" aria-hidden="true"><span class="cur-dot"></span><span class="cur-lbl" id="curL"></span></div>
 
-  // monitor: timecode y sonido
-  const hv = document.getElementById("heroV"), htc = document.getElementById("heroTC");
-  const snd = document.getElementById("sound"), sndTxt = document.getElementById("soundTxt");
-  const tick = () => { htc.textContent = tc(hv.currentTime || 0); requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-  snd.addEventListener("click", () => {
-    const on = hv.muted;
-    hv.muted = !on;
-    if (on) { hv.currentTime = 0; hv.play().catch(() => {}); }
-    snd.setAttribute("aria-pressed", on);
-    sndTxt.textContent = on ? "Sin sonido" : "Con sonido";
-  });
+<div class="grain" aria-hidden="true"></div>
 
-  // tiras de película
-  const reels = [["cocodrilo","Cocodrilo Valentín"],["juanbeto","Juan y Beto"],["r02","Perro Salchicha Clemen"],["r03","Anafe de Madera"],["mpp","Mis primeras palabras"],["r12","Bichito de arrastre"],["r09","En el taller"],["r06","Conocé la Cocina de Madera"]];
-  const fotos = ["fotos/min/03","posts/01_1","fotos/min/01","posts/03_1","fotos/min/06","historias/02","fotos/min/10","posts/05_1","fotos/min/12","posts/07_1"];
-  document.getElementById("reels").innerHTML = reels.map(([id, t], i) =>
-    `<button class="frame v" data-id="${id}" aria-label="Ver ${t} con sonido"><img src="${R}reels/${id}.jpg" alt="" loading="lazy"><span class="n">${String(i + 1).padStart(2, "0")}A</span><span class="play"></span><span class="lbl">${t}</span></button>`).join("");
-  document.getElementById("fotos").innerHTML = fotos.map(f =>
-    `<div class="frame f"><img src="${R}${f}.jpg" alt="Foto y diseño para Kurimi" loading="lazy"></div>`).join("");
-
-  const strip = document.getElementById("reels");
-  strip.addEventListener("click", e => {
-    const b = e.target.closest(".frame.v");
-    if (!b || b.classList.contains("on")) return;
-    strip.querySelectorAll("video").forEach(v => v.pause());
-    hv.muted = true; snd.setAttribute("aria-pressed", "false"); sndTxt.textContent = "Con sonido";
-    const id = b.dataset.id;
-    b.classList.add("on");
-    b.querySelector("img").outerHTML = `<video src="${R}reels/${id}.mp4" poster="${R}reels/${id}.jpg" controls playsinline autoplay></video>`;
-  });
-  document.querySelector(".arrows").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    const d = +b.dataset.dir;
-    document.querySelectorAll(".reel").forEach(r => r.scrollBy({ left: d * r.clientWidth * .7, behavior: "smooth" }));
-  });
-
-  // línea de tiempo: onda de audio, cabezal y sección activa
-  const wave = document.getElementById("wave");
-  const drawWave = () => {
-    const W = wave.clientWidth || 600, H = 16, n = Math.floor(W / 3);
-    let d = "";
-    for (let i = 0; i < n; i++) { const a = (Math.sin(i * .37) * .3 + Math.sin(i * 1.7) * .25 + ((i * 7919) % 13) / 26 + .2) * H * .45; d += `M${i * 3 + 1} ${H / 2 - a}V${H / 2 + a}`; }
-    wave.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    wave.innerHTML = `<path d="${d}" stroke="#5fd39a" stroke-width="1.6" opacity=".8"/>`;
-  };
-  new ResizeObserver(drawWave).observe(wave);
-
-  const ph = document.getElementById("ph"), tltc = document.getElementById("tlTC");
-  const links = [...document.querySelectorAll(".v1 a")];
-  const secs = links.map(a => document.querySelector(a.getAttribute("href")));
-  const onScroll = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const p = max > 0 ? Math.min(1, scrollY / max) : 0;
-    ph.style.left = `calc(${p * 100}% - 1px)`;
-    tltc.textContent = tc(p * 120);
-    let cur = -1;
-    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .5) cur = i; });
-    links.forEach((a, i) => a.classList.toggle("on", i === cur));
-  };
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
-  onScroll();
-}
-</script>
+<script src="script.js"></script>
 </body>
 </html>
