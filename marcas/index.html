@@ -163,6 +163,7 @@
     <button class="flt" data-f="post" aria-pressed="false">Posteos <sup id="cPost"></sup></button>
   </div>
   <div class="table" id="table"></div>
+  <button class="more-btn magnetic" id="tMore" type="button" aria-controls="table" aria-expanded="false" hidden>Ver todos los trabajos ↓</button>
   <p class="table-hint">Pasá el mouse por un reel para verlo en movimiento. Tocá cualquier pieza para abrir la ficha.</p>
 </section>
 
@@ -281,7 +282,8 @@
     <a class="btn pri magnetic" href="#contacto" data-pick="Sesión piloto">Reservar piloto →</a>
   </div>
 
-  <div class="carta">
+  <button class="more-btn" type="button" data-target="#carta" data-less="Ocultar precios por pieza ↑" aria-controls="carta" aria-expanded="false">Ver precios por pieza ↓</button>
+  <div class="carta fold" id="carta">
     <div class="carta-h"><h3>Sin plan: por pieza</h3><p>Para cuando necesitás algo puntual. Me llamás, lo hacemos y listo.</p></div>
     <div class="grupo">
       <span class="tag">VIDEO</span>
@@ -314,13 +316,16 @@
       <div><dt>Visitas en zona sur y CABA</dt><dd>Lanús, Escalada, Banfield, Lomas, Avellaneda, Quilmes y alrededores.</dd></div>
     </dl>
   </header>
-  <div class="qa">
+  <div class="qa" id="qa">
     <details><summary>¿Tengo que tener un local o un lugar lindo?</summary><p>No. Los productos los filmo y fotografío en mi estudio. La visita es para mostrar tu proceso y tu equipo, y se adapta a lo que haya.</p></details>
     <details><summary>¿Cómo te hago llegar los productos?</summary><p>Me los traés a Lanús o me los mandás. Te los devuelvo en 7 días.</p></details>
     <details><summary>¿Cuánto tarda el primer contenido?</summary><p>Entre 7 y 10 días desde la sesión. Las primeras publicaciones salen en la primera semana del plan.</p></details>
+    <div class="fold-x">
     <details><summary>¿Hay un tiempo mínimo de contrato?</summary><p>No. Los planes son mes a mes: contratás un mes y, si te sirve, seguimos. Avisame antes de fin de mes si querés frenar.</p></details>
     <details><summary>¿Cómo se paga?</summary><p>Por mes adelantado, por transferencia. En los trabajos sueltos, la mitad al confirmar y la otra mitad a la entrega.</p></details>
     <details><summary>¿La publicidad paga está incluida?</summary><p>El armado y el seguimiento de los anuncios están en el plan Marca. Lo que se invierte en Meta lo pagás vos directamente.</p></details>
+    </div>
+    <button class="more-btn" type="button" data-target="#qa" data-less="Ver menos ↑" aria-controls="qa" aria-expanded="false">Ver más dudas (3) ↓</button>
   </div>
 </section>
 

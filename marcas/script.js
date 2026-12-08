@@ -28,6 +28,7 @@
     { k: "foto", id: "16", t: "Banco de figuras" },
     { k: "reel", id: "mpp", t: "Mis primeras palabras", d: 18.7 },
     { k: "post", id: "posts/03_1", t: "Carrusel de producto" },
+    { k: "reel", id: "r01", t: "Pizarra Triple Imantada", d: 36 },
     { k: "stop", id: "r16", t: "Carro caminador con bloques", d: 10.9 },
     { k: "foto", id: "07", t: "Caracol Beto" },
     { k: "reel", id: "dinos", t: "Torre de Dinos Argentinos", d: 28.9 },
@@ -81,7 +82,7 @@
   tickClock(); setInterval(tickClock, 15000);
 
   /* ---------- SHOWREEL ---------- */
-  const CLIPS = [["cocodrilo", "Cocodrilo Valentín"], ["monstruos2", "Monstruos y sus emociones"], ["r02", "Perro Salchicha Clemen"], ["r14", "Banco de descarga"], ["juanbeto", "Juan y Beto"]];
+  const CLIPS = [["cocodrilo", "Cocodrilo Valentín"], ["r01", "Pizarra Triple Imantada"], ["r08", "En la carpintería"], ["r10", "Feria del Juguete · Día 2"], ["juanbeto", "Juan y Beto"]];
   const player = $("#player"), pv = $("#plV"), seg = $("#plSeg");
   const plPlay = $("#plPlay"), plSnd = $("#plSnd"), plTC = $("#plTC");
   let ci = 0, userPaused = reduce;
@@ -155,17 +156,50 @@
   const count = f => WORKS.filter(w => f === "all" || KIND[w.k].f.includes(f)).length;
   [["#cAll", "all"], ["#cFoto", "foto"], ["#cVideo", "video"], ["#cStop", "stop"], ["#cPost", "post"]].forEach(([s, f]) => $(s).textContent = count(f));
 
-  let filter = "all";
+  // se ven 8 destacados; "Ver todos" muestra el resto sin salir de la página
+  const LIMIT = 8, tMore = $("#tMore");
+  let filter = "all", all = false;
+  const applyFilter = (anim = true) => {
+    let n = 0, total = 0;
+    items.forEach((el, i) => {
+      const show = filter === "all" || KIND[WORKS[i].k].f.includes(filter);
+      if (show) total++;
+      const extra = show && !all && ++n > LIMIT;
+      el.classList.toggle("hide", !show);
+      el.classList.toggle("more", extra);
+      el.classList.remove("enter");
+      if (anim && show && !extra && !reduce) { void el.offsetWidth; el.classList.add("enter"); }
+    });
+    tMore.hidden = total <= LIMIT;
+    tMore.textContent = all ? "Ver menos ↑" : `Ver todos los trabajos (${total}) ↓`;
+    tMore.setAttribute("aria-expanded", all);
+  };
   $$(".flt").forEach(b => b.addEventListener("click", () => {
     filter = b.dataset.f;
     $$(".flt").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
-    items.forEach((el, i) => {
-      const show = filter === "all" || KIND[WORKS[i].k].f.includes(filter);
-      el.classList.toggle("hide", !show);
-      el.classList.remove("enter");
-      if (show && !reduce) { void el.offsetWidth; el.classList.add("enter"); }
-    });
+    applyFilter();
   }));
+  tMore.addEventListener("click", () => {
+    all = !all;
+    if (all) {
+      applyFilter(false);
+      items.filter(el => !el.classList.contains("hide")).slice(LIMIT).forEach(el => { if (!reduce) { void el.offsetWidth; el.classList.add("enter"); } });
+    } else {
+      applyFilter(false);
+      $("#trabajos").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    }
+  });
+  applyFilter(false);
+
+  // otras secciones con "Ver más": precios por pieza y dudas
+  $$(".more-btn[data-target]").forEach(b => {
+    const t = $(b.dataset.target), [mas, menos] = [b.textContent, b.dataset.less];
+    b.addEventListener("click", () => {
+      const open = t.classList.toggle("open");
+      b.textContent = open ? menos : mas;
+      b.setAttribute("aria-expanded", open);
+    });
+  });
 
   // los reels arrancan en loop mudo al pasar el mouse
   if (fine) items.forEach((el, i) => {
@@ -256,6 +290,11 @@
     srcs.forEach(s => { const p = new Image(); p.src = s; });
     fTimer = setInterval(() => { k = (k + 1) % srcs.length; img.src = srcs[k]; }, 650);
   };
+  // zona "apagada": desde las etiquetas hasta "Consultar" (a la derecha en pantalla ancha, abajo en angosta)
+  const nearGo = (row, e) => {
+    const t = $(".idx-tags", row).getBoundingClientRect(), m = $(".idx-main", row).getBoundingClientRect();
+    return t.top < m.bottom ? e.clientX > t.left - 24 : e.clientY > t.top - 12;
+  };
   if (fine) $$(".idx-row").forEach(row => {
     row.addEventListener("mouseenter", e => {
       clearInterval(fTimer);
@@ -265,8 +304,10 @@
       else fIn.innerHTML = `<video src="${R}reels/${p.split(":")[1]}.mp4" muted loop playsinline autoplay></video>`;
       fL.textContent = `${$(".idx-n", row).textContent} / ${row.dataset.servicio}`;
       if (!fOn) { fx = tx = e.clientX; fy = ty = e.clientY; }
-      fOn = true; flt.classList.add("on");
+      fOn = true; flt.classList.toggle("on", !nearGo(row, e));
     });
+    // desde las etiquetas hasta "Consultar" no se muestra, para no tapar el botón
+    row.addEventListener("mousemove", e => flt.classList.toggle("on", fOn && !nearGo(row, e)));
     row.addEventListener("mouseleave", () => { fOn = false; flt.classList.remove("on"); clearInterval(fTimer); const v = $("video", fIn); if (v) v.pause(); });
   });
 
@@ -307,10 +348,10 @@
   // un solo bucle con inercia (lerp) para el cursor y la ventana flotante
   const lerp = (a, b, n) => a + (b - a) * n;
   const loop = () => {
-    cx = lerp(cx, mx, .2); cy = lerp(cy, my, .2);
+    cx = lerp(cx, mx, .5); cy = lerp(cy, my, .5);
     cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
     if (fOn) {
-      fx = lerp(fx, tx, .12); fy = lerp(fy, ty, .12);
+      fx = lerp(fx, tx, .2); fy = lerp(fy, ty, .2);
       const w = flt.offsetWidth, h = flt.offsetHeight;
       const x = Math.min(innerWidth - w - 16, fx + 28), y = Math.min(innerHeight - h - 40, Math.max(16, fy - h / 2));
       flt.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${(tx - fx) * .03}deg)`;

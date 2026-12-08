@@ -285,7 +285,7 @@ details p{color:var(--mut);max-width:60ch;padding:0 0 22px}
 
 /* ============ CONTACTO ============ */
 .contact{padding-bottom:clamp(48px,6vw,80px)}
-.fin{font:700 clamp(4rem,17vw,16rem)/.82 var(--disp);letter-spacing:-.065em;text-transform:uppercase;margin:16px 0 22px}
+.fin{font:700 clamp(4rem,17vw,16rem)/.95 var(--disp);letter-spacing:-.065em;text-transform:uppercase;margin:16px 0 0;padding-bottom:.24em}
 .c-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:clamp(28px,5vw,80px);margin-top:clamp(36px,5vw,64px);align-items:start}
 @media(max-width:900px){.c-grid{grid-template-columns:1fr}}
 .c-pick{border:0}
@@ -350,3 +350,13 @@ details p{color:var(--mut);max-width:60ch;padding:0 0 22px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv,.js .display .ln{opacity:1;transform:none}
 }
+
+/* ============ VER MÁS ============ */
+.item.more{display:none}
+.more-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:8px;border:1px solid var(--fg);font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.06em;transition:background .2s,color .2s}
+.more-btn:hover{background:var(--fg);color:var(--bg)}
+.more-btn[hidden]{display:none}
+#paquetes>.more-btn{margin-top:clamp(36px,5vw,64px)}
+.carta.fold{margin-top:clamp(28px,4vw,48px)}
+.fold:not(.open),.qa:not(.open) .fold-x{display:none}
+.qa .more-btn{border-top:0;margin-top:0}
